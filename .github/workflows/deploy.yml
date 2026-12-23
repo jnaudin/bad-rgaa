@@ -1,7 +1,8 @@
 name: Déploiement (bad.rgaa.dev)
 
-# Started by hand until the host answers; then add `push: branches: [main]`.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -21,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: build
           path: build/

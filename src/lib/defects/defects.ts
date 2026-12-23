@@ -1056,7 +1056,7 @@ playButton?.addEventListener('click', () => {
 		fix: 'Le même règlement existe en page HTML, et le lien est juste à côté.',
 		marker: 'Règlement du refuge (PDF, 1 ko)</a>',
 		changes: [
-			{ files: PAGES, after: '\t\t\t<li><a href="reglement.html">Règlement du refuge</a></li>\n', before: '' },
+			{ files: [...PAGES, 'espace.html'], after: '\t\t\t<li><a href="reglement.html">Règlement du refuge</a></li>\n', before: '' },
 			{
 				files: SCRIPT,
 				after: "\t{ file: 'reglement.html', title: 'Règlement du refuge', words: 'règles interdit barbecue' },\n",

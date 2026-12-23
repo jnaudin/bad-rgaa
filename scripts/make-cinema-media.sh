@@ -1,6 +1,6 @@
 #!/bin/sh
-# Builds the media of « Le grand départ » and the decorative embers, from the site's drawings and macOS voices.
-# Needs ffmpeg, rsvg-convert and say. Run from the repository root: sh scripts/make-cinema-media.sh
+# Builds the media of « Le grand départ » and the decorative embers, from the site's drawings and free Piper voices.
+# Needs ffmpeg, rsvg-convert, curl and piper (uv tool install piper-tts). Run from the repository root: sh scripts/make-cinema-media.sh
 set -eu
 
 OUT=static/videos
@@ -30,15 +30,26 @@ EOF
 rsvg-convert -w 480 -h 360 "$WORK/sol.svg" -o "$WORK/sol.png"
 rsvg-convert -w 480 -h 360 "$WORK/envol.svg" -o "$WORK/envol.png"
 
+# Free voices only, since the films are CC BY-SA: LJSpeech is public domain, Siwis is CC BY 4.0.
+VOICES=${PIPER_VOICES:-$HOME/.cache/bad-rgaa/voices}
+mkdir -p "$VOICES"
+for voice in en/en_US/ljspeech/medium/en_US-ljspeech-medium fr/fr_FR/siwis/medium/fr_FR-siwis-medium; do
+	for ext in .onnx .onnx.json; do
+		[ -f "$VOICES/$(basename "$voice")$ext" ] || curl -fsSL -o "$VOICES/$(basename "$voice")$ext" "https://huggingface.co/rhasspy/piper-voices/resolve/main/$voice$ext"
+	done
+done
+speak() { echo "$2" | piper -m "$VOICES/$1.onnx" --length-scale "${4:-1}" -f "$3" 2>/dev/null; }
+
 # Josiane speaks English at 1 s; the French dub says the same; the audio description speaks while she flies, at 4.5 s.
-say -v Daniel -o "$WORK/vo.aiff" "Goodbye, volcano. I will be back for dinner."
-say -v Jacques -o "$WORK/vf.aiff" "Au revoir, volcan. Je rentre pour le dîner."
-say -v Jacques -o "$WORK/ad.aiff" "Josiane s'envole au-dessus du volcan, vers la lune."
+speak en_US-ljspeech-medium "Goodbye, volcano. I will be back for dinner." "$WORK/vo-voice.wav"
+# A touch faster, to end with its subtitle at 4 s.
+speak fr_FR-siwis-medium "Au revoir, volcan. Je rentre pour le dîner." "$WORK/vf-voice.wav" 0.85
+speak fr_FR-siwis-medium "Josiane s'envole au-dessus du volcan, vers la lune." "$WORK/ad-voice.wav"
 
 voice_at() { ffmpeg -v error -y -i "$1" -af "adelay=$2|$2,apad" -t 8 -ar 48000 -ac 2 "$3"; }
-voice_at "$WORK/vo.aiff" 1000 "$WORK/vo.wav"
-voice_at "$WORK/vf.aiff" 1000 "$WORK/vf.wav"
-voice_at "$WORK/ad.aiff" 4500 "$WORK/ad.wav"
+voice_at "$WORK/vo-voice.wav" 1000 "$WORK/vo.wav"
+voice_at "$WORK/vf-voice.wav" 1000 "$WORK/vf.wav"
+voice_at "$WORK/ad-voice.wav" 4500 "$WORK/ad.wav"
 ffmpeg -v error -y -i "$WORK/vo.wav" -i "$WORK/ad.wav" -filter_complex amix=inputs=2:normalize=0 "$WORK/vo-ad.wav"
 
 ffmpeg -v error -y -loop 1 -t 4 -i "$WORK/sol.png" -loop 1 -t 4 -i "$WORK/envol.png" \

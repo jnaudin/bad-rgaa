@@ -24,4 +24,5 @@ JavaScript des pages en tant que code) est sous licence MIT (`LICENSE`).
 | Fichiers | Origine | Licence |
 |---|---|---|
 | `src/lib/referential/rgaa-5/criteres.json` | DISIC/RGAA5, voir `PROVENANCE.md` | Licence Ouverte etalab-2.0 |
+| voix des films de `static/videos/grand-depart*.webm` | voix Piper : LJSpeech (anglais, domaine public) et Siwis (français, Université d'Édimbourg, <https://datashare.is.ed.ac.uk/handle/10283/2353>) | domaine public, CC BY 4.0 |
 | `src/lib/ui/fonts/*.woff2` | Atkinson Hyperlegible, JetBrains Mono | SIL Open Font License 1.1 (`src/lib/ui/fonts/LICENSE-OFL.txt`) |

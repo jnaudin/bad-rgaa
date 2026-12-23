@@ -131,7 +131,7 @@ async function checkClean({ path, theme }) {
 	const { page, errors } = await open(path, theme);
 	const found = [...errors, ...(await axeFaults(page))];
 	if (path.endsWith('adopter.html')) {
-		// A fresh page: a second analysis of the same one reports a focus it did not see.
+		// A fresh page: the errors must show on a form no earlier check has touched.
 		const submitted = await open(path, theme);
 		await submitted.page.press('#envoyer', 'Enter');
 		found.push(...(await axeFaults(submitted.page)).map((fault) => `with errors shown, ${fault}`));

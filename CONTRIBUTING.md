@@ -54,6 +54,6 @@ retour sur ceux-là est précieux.
 - `pnpm verify` passe.
 - `static/avant/` est régénéré, jamais édité à la main.
 - La version après reste accessible : c'est ce que le banc vérifie, au
-  clavier, à 320 px, avec axe-core et en mode contraste.
+  clavier, à 320 px, avec axe-core, en thème clair et en thème sombre.
 - Commentaires de code en anglais, une ligne, seulement pour un pourquoi qui
   ne se lit pas dans le code.

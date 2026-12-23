@@ -11,8 +11,6 @@ export interface ReferentialCriterion {
 	themeId: number;
 	title: string;
 	tests: ReferentialTest[];
-	/** WCAG success criteria the source cites, by number; incomplete in the beta. */
-	wcag: string[];
 }
 
 interface SourceFile {
@@ -25,7 +23,6 @@ interface SourceFile {
 			referentiels: {
 				web?: {
 					tests: Array<{ number: string; title: string; conditions?: string[] }>;
-					appendix?: { references?: Array<{ reference: string }> };
 				};
 			};
 		}>;
@@ -64,7 +61,6 @@ export const CRITERIA: ReferentialCriterion[] = topics.flatMap((topic) =>
 						themeId: Number(topic.number),
 						title: plainText(title),
 						tests: web.tests.map((test) => ({ code: test.number, title: plainText(test.title), conditions: (test.conditions ?? []).map(plainText) })),
-						wcag: (web.appendix?.references ?? []).map(({ reference }) => reference),
 					},
 				]
 			: [],

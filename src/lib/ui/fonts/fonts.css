@@ -1,24 +1,4 @@
-/*
-	The two families, served from our own files.
-
-	They came from fonts.googleapis.com, which sent every visitor's address to
-	the United States before the page had painted; on the site of a compliance
-	product, and on an app where the visitors are identified auditors, that
-	was the most expensive contradiction in the repository. The @fontsource
-	packages publish the same files under the same SIL Open Font License
-	(LICENSE-OFL.txt beside this file), versioned by the package manager; the
-	consumer's bundler resolves the url() and copies the woff2 into its build.
-
-	The faces are declared here rather than imported from the packages: their
-	own sheets list a woff fallback next to each woff2, and every browser the
-	product targets reads woff2, so the fallback would only double the weight
-	the extension carries for nobody.
-
-	Latin subset only: it covers U+0000 to U+00FF plus Œ, œ and Ÿ, which is
-	the whole of French. Exactly the weights the product renders: Atkinson
-	Hyperlegible ships 400 and 700, and JetBrains Mono is used at 400 and 500.
-	About 80 KB for the four files.
-*/
+/* Atkinson Hyperlegible and JetBrains Mono, served from our own files: woff2 from @fontsource, latin subset, SIL OFL (LICENSE-OFL.txt). */
 @font-face {
 	font-family: 'Atkinson Hyperlegible';
 	font-style: normal;

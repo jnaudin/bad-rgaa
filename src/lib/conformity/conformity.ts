@@ -1,6 +1,7 @@
-/** The RGAA 5 method, reduced to what bad needs: its answer key decides every criterion, so nothing is ever left untested. */
+// The RGAA 5 method, reduced to what bad needs: its answer key decides every criterion, so nothing is ever left untested.
+
 export type Verdict = 'C' | 'NC' | 'NA';
-export type VerdictCounts = Record<Verdict, number>;
+type VerdictCounts = Record<Verdict, number>;
 
 export interface Rate {
 	rate: number | null;
@@ -22,8 +23,7 @@ const share = ({ C, NC }: VerdictCounts) => (C + NC > 0 ? (C / (C + NC)) * 100 :
 const asRate = (value: number | null, round: (value: number) => number): Rate =>
 	value === null ? { rate: null, unavailableReason: NOTHING_APPLICABLE } : { rate: round(value), unavailableReason: null };
 
-/** NC if one page fails, else C if one page meets it, else NA. */
-export const consolidate = (verdicts: readonly Verdict[]): Verdict => (verdicts.includes('NC') ? 'NC' : verdicts.includes('C') ? 'C' : 'NA');
+const consolidate = (verdicts: readonly Verdict[]): Verdict => (verdicts.includes('NC') ? 'NC' : verdicts.includes('C') ? 'C' : 'NA');
 
 /** Each page is its verdict per criterion code. */
 export function computeConformity(pages: ReadonlyArray<ReadonlyMap<string, Verdict>>, criterionCodes: readonly string[]) {

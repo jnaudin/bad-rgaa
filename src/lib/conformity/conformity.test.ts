@@ -29,9 +29,24 @@ describe('computeConformity', () => {
 
 describe('complianceStatus', () => {
 	describe('when the rate is at least 50 %', () => {
-		it('is partial without a blocking point and non-conformant with one', () => {
-			expect(complianceStatus(80, 0)).toBe('partiellement conforme');
+		it('is partiellement conforme without a blocking point', () => {
+			expect(complianceStatus(50, 0)).toBe('partiellement conforme');
+		});
+
+		it('is non conforme as soon as one point is blocking', () => {
 			expect(complianceStatus(80, 1)).toBe('non conforme');
+		});
+	});
+
+	describe('when the rate is below 50 %', () => {
+		it('is non conforme', () => {
+			expect(complianceStatus(49, 0)).toBe('non conforme');
+		});
+	});
+
+	describe('when the rate is unavailable', () => {
+		it('gives no status', () => {
+			expect(complianceStatus(null, 0)).toBeNull();
 		});
 	});
 

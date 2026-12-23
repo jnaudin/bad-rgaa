@@ -1,19 +1,5 @@
-/*
-	A page walked with the Tab key, stop by stop.
-
-	The extension's keyboard audit and the design site's keyboard script
-	pressed Tab the same way and read each stop the same way; this is the
-	one walk. Each stop's name and role come from Chromium's accessibility
-	tree (Accessibility.getPartialAXTree), not from our own computation: it
-	is what a screen reader consumes, and measuring with one's own ruler
-	proves nothing. What each script counts as a fault stays with it.
-
-	The walk ends when the focus comes back to its first stop, when it leaves
-	for the body, when it falls into a cycle the first stop is not part of,
-	or after `max` stops. The last two are traps, and the caller is told
-	which: `trapped` names the stop the cycle closed on, `exhausted` says the
-	walk never came back. Chromium only: the tree is read over CDP.
-*/
+// Tab walk: each stop's name and role come from Chromium's accessibility tree over CDP, what a screen reader reads.
+// It ends back at the first stop, on the body, in a cycle (`trapped`) or after `max` stops (`exhausted`).
 
 const MARKER = 'data-keyboard-stop';
 

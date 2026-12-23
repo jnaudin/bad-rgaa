@@ -5,7 +5,6 @@ import { failingTests } from '../defects/answer-key';
 import type { PageSlug, Version } from '../defects/types';
 import { BEFORE_EXCEPTIONS, FINDINGS } from './findings';
 
-export type { Verdict };
 
 export interface ReportLine {
 	criterion: ReferentialCriterion;

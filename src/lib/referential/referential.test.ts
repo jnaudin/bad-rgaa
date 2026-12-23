@@ -13,7 +13,10 @@ describe('referential', () => {
 	describe('when a test is looked up', () => {
 		it('gives its criterion and its official wording', () => {
 			expect(officialTest('1.1.1')).toMatchObject({ id: '1.1.1', criterion: '1.1' });
-			expect(officialTest('1.1.1').enonce).toMatch(/image décorative/);
+		});
+
+		it('gives its official wording as plain text, without the Markdown links of the source', () => {
+			expect(officialTest('1.1.1').enonce).toMatch(/^Chaque image décorative \(balise `<img>`\)/);
 		});
 
 		it('refuses a code the referential does not have', () => {

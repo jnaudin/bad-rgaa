@@ -12,8 +12,7 @@
 	symbol exists: the three glyphs say the band without the colour. Once the
 	symbol is there, the tint can confirm without ever carrying alone.
 
-	The bands are 75 and 50. The
-	referential offers no "warning" colour, so the middle band stays in the
+	The bands are 75 and 50. The referential offers no "warning" colour, so the middle band stays in the
 	ink; it is neither a success nor a failure, and saying otherwise would
 	lie.
 

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Espace adoptant - Le Refuge des Vieilles Flammes</title>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="refuge.css">
+	<link rel="stylesheet" href="conte.css">
+	<script src="refuge.js" defer></script>
+</head>
+<body>
+	<a class="evitement" href="#contenu">Aller au contenu</a>
+
+	<header class="entete">
+		<p class="marque">Le Refuge des Vieilles Flammes</p>
+		<button type="button" class="menu-bouton" aria-expanded="true" aria-controls="menu">Menu</button>
+		<nav id="menu" class="menu" aria-label="Menu principal">
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="pensionnaires.html">Nos pensionnaires</a></li>
+				<li><a href="visites.html">Visites et tarifs</a></li>
+				<li><a href="adopter.html">Adopter un dragon</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main id="contenu" class="contenu" tabindex="-1">
+		<h1>Espace adoptant</h1>
+
+		<p>Suivez votre demande d'adoption et parlez au soigneur. C'est une démonstration : aucun mot de passe n'est vérifié, aucun appel ne part.</p>
+
+		<h2>Se connecter</h2>
+		<form id="connexion" class="espace-formulaire" method="dialog">
+			<p class="champ">
+				<label for="identifiant">E-mail (format : nom@exemple.fr)</label>
+				<input id="identifiant" name="identifiant" type="email" autocomplete="username">
+			</p>
+			<p class="champ">
+				<label for="mot-de-passe">Mot de passe</label>
+				<input id="mot-de-passe" name="mot-de-passe" type="password" autocomplete="current-password">
+			</p>
+			<p>Votre gestionnaire de mots de passe peut remplir ces champs, et vous pouvez y coller votre mot de passe.</p>
+			<p><button type="submit">Se connecter</button></p>
+			<p class="espace-etat" role="status"></p>
+		</form>
+
+		<h2>Confirmer votre identité</h2>
+		<p>Pour ouvrir votre dossier d'adoption, confirmez que c'est bien vous.</p>
+		<p><button type="button" class="valider-visage">Confirmer avec mon visage</button></p>
+		<p><button type="button" class="valider-code">Confirmer avec un code reçu par e-mail</button></p>
+		<p class="validation-etat" role="status"></p>
+
+		<h2>Parler au soigneur</h2>
+		<p>Le soigneur répond en direct, à la voix ou par écrit, et vous pouvez faire les deux en même temps.</p>
+		<p><button type="button" class="appel-voix" aria-pressed="false">Appel vocal</button></p>
+		<p class="champ">
+			<label for="texte-direct">Texte en temps réel : le soigneur voit chaque lettre pendant que vous l'écrivez</label>
+			<textarea id="texte-direct" rows="3"></textarea>
+		</p>
+		<p class="appel-etat" role="status"></p>
+	</main>
+
+	<footer class="pied">
+		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
+		<ul class="pied-liens">
+			<li><a href="plan-du-site.html">Plan du site</a></li>
+			<li><a href="recherche.html">Rechercher</a></li>
+			<li><a href="mentions.html#aide">Besoin d'aide ?</a></li>
+			<li><a href="mentions.html">Mentions légales</a></li>
+			<li><a href="direct.html">Gérard en direct</a></li>
+			<li><a href="livre-d-or.html">Livre d'or</a></li>
+			<li><a href="reglement.html">Règlement du refuge</a></li>
+			<li><a href="../">Présentation de la démonstration</a></li>
+			<li><a href="../avant/espace.html">Cette page, avant correction</a></li>
+			<li><a href="../apres/espace.html">Cette page, après correction</a></li>
+			<li><a href="../corrige/espace">Corrigé et rapports de cette page</a></li>
+		</ul>
+	</footer>
+</body>
+</html>

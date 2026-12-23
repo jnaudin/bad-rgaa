@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>La salle de jeux - Le Refuge des Vieilles Flammes</title>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="refuge.css">
+	<link rel="stylesheet" href="conte.css">
+	<script src="refuge.js" defer></script>
+</head>
+<body onload="window.open('adopter.html')">
+	<div class="entete">
+		<p class="marque">Le Refuge des Vieilles Flammes</p>
+		<div class="menu-bouton">Menu</div>
+		<div id="menu" class="menu">
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="pensionnaires.html">Nos pensionnaires</a></li>
+				<li><a href="visites.html">Visites et tarifs</a></li>
+				<li><a href="adopter.html">Adopter un dragon</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div id="contenu" class="contenu">
+		<h1>La salle de jeux</h1>
+
+		<p><strong>Démonstration : cette page tente d'ouvrir une autre fenêtre à son arrivée.</strong></p>
+
+		<p>Sept jeux, aucun gagnant. Les dragons sont mauvais perdants.</p>
+
+		<h2>Caresser Gérard</h2>
+		<p>Glissez le doigt ou la souris sur son ventre.</p>
+		<div class="caresse"><img src="../images/conte-gerard.svg" alt="Gérard, assis, le ventre bien en vue" width="400" height="480" draggable="false"></div>
+		<p id="ronron" role="status"></p>
+
+		<h2>Lancer une guimauve</h2>
+		<p>Une guimauve lancée est une guimauve perdue.</p>
+		<p><button type="button" id="lancer">Lancer une guimauve</button></p>
+		<p id="lancers" role="status"></p>
+
+		<h2>Réveiller Kévin</h2>
+		<p>Secouez votre téléphone pour réveiller Kévin.</p>
+		<p id="reveil" role="status"></p>
+
+		<h2>Observer les écailles de Kévin</h2>
+		<p>Écartez deux doigts sur l'image pour zoomer.</p>
+		<div class="loupe"><img src="../images/kevin.svg" alt="Kévin, endormi, les écailles bien visibles" width="400" height="400" draggable="false"></div>
+		<p id="zoom" role="status"></p>
+
+		<h2>Souffler sur les braises</h2>
+		<p>Maintenez le bouton enfoncé, à la souris, au doigt ou avec la touche Espace : le souffle se répète tant qu'il est enfoncé.</p>
+		<p><button type="button" id="souffler">Souffler</button></p>
+		<p id="souffles" role="status"></p>
+
+		<h2>Écrire à Kévin</h2>
+		<p>Kévin ne connaît que trois lettres. La touche Majuscules s'allume quand elle est active.</p>
+		<div class="clavier-virtuel" role="group" aria-label="Clavier de Kévin">
+			<button type="button" data-lettre="r">r</button>
+			<button type="button" data-lettre="o">o</button>
+			<button type="button" data-lettre="a">a</button>
+			<button type="button" data-lettre=" ">Espace</button>
+			<button type="button" class="majuscules" aria-pressed="false">Majuscules</button>
+			<button type="button" class="effacer">Effacer</button>
+		</div>
+		<p>Votre message : <output id="message-kevin"></output></p>
+		<p id="majuscules-etat" role="status"></p>
+
+		<h2>La course en sac</h2>
+		<p class="tourner">Tournez votre appareil pour lire les détails de la course.</p>
+		<p class="course">Départ samedi à 15 h, au pied du volcan. Casque obligatoire, sac ignifugé fourni.</p>
+		<p>Kévin a perdu la dernière course. Sa réaction : <span class="emoticone" title="Émoticône">¯\_(ツ)_/¯</span></p>
+	</div>
+
+	<div class="pied">
+		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
+		<ul class="pied-liens">
+			<li><a href="plan-du-site.html">Plan du site</a></li>
+			<li><a href="recherche.html">Rechercher</a></li>
+			<li><a href="mentions.html#aide">Besoin d'aide ?</a></li>
+			<li><a href="mentions.html">Mentions légales</a></li>
+			<li><a href="direct.html">Gérard en direct</a></li>
+			<li><a href="livre-d-or.html">Livre d'or</a></li>
+			<li><a href="../">Présentation de la démonstration</a></li>
+			<li><a href="../avant/jeux.html">Cette page, avant correction</a></li>
+			<li><a href="../apres/jeux.html">Cette page, après correction</a></li>
+			<li><a href="../corrige/jeux">Corrigé et rapports de cette page</a></li>
+		</ul>
+	</div>
+</body>
+</html>

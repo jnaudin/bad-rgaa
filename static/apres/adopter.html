@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Adopter un dragon - Le Refuge des Vieilles Flammes</title>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="refuge.css">
+	<link rel="stylesheet" href="conte.css">
+	<script src="refuge.js" defer></script>
+</head>
+<body>
+	<a class="evitement" href="#contenu">Aller au contenu</a>
+
+	<header class="entete">
+		<p class="marque">Le Refuge des Vieilles Flammes</p>
+		<button type="button" class="menu-bouton" aria-expanded="true" aria-controls="menu">Menu</button>
+		<nav id="menu" class="menu" aria-label="Menu principal">
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="pensionnaires.html">Nos pensionnaires</a></li>
+				<li><a href="visites.html">Visites et tarifs</a></li>
+				<li><a href="adopter.html" aria-current="page">Adopter un dragon</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main id="contenu" class="contenu" tabindex="-1">
+		<h1>Adopter un dragon</h1>
+
+		<p>Remplissez cette demande, un soigneur vous rappellera. C'est une démonstration : rien n'est envoyé ni conservé.</p>
+
+		<p>Attention : une demande envoyée vaut contrat d'adoption. Un dragon ne se rapporte pas au magasin.</p>
+
+		<form id="adoption" method="dialog" novalidate>
+			<div id="erreurs" class="erreurs" role="alert"></div>
+			<div id="succes" class="succes" role="status"></div>
+
+			<p class="champ">
+				<label for="nom">Nom et prénom (obligatoire)</label>
+				<input id="nom" name="nom" type="text" required autocomplete="name">
+			</p>
+			<p class="champ">
+				<label for="email">E-mail (obligatoire, format : nom@exemple.fr)</label>
+				<input id="email" name="email" type="email" required autocomplete="email">
+			</p>
+			<p class="champ">
+				<label for="telephone">Téléphone (obligatoire, 10 chiffres)</label>
+				<input id="telephone" name="telephone" type="tel" required autocomplete="tel">
+			</p>
+
+			<fieldset class="champ">
+				<legend>Votre logement</legend>
+				<p><input type="radio" name="logement" id="grotte" value="grotte" checked> <label for="grotte">Grotte</label></p>
+				<p><input type="radio" name="logement" id="chateau" value="chateau"> <label for="chateau">Château avec douves</label></p>
+				<p><input type="radio" name="logement" id="studio" value="studio"> <label for="studio">Studio, quatrième sans ascenseur</label></p>
+			</fieldset>
+
+			<fieldset class="champ equipement-maison">
+				<legend>Votre équipement</legend>
+				<p><input type="checkbox" name="equipement" id="cheminee" value="cheminee"> <label for="cheminee">Une cheminée</label></p>
+				<p><input type="checkbox" name="equipement" id="extincteur" value="extincteur"> <label for="extincteur">Un extincteur</label></p>
+				<p><input type="checkbox" name="equipement" id="assurance" value="assurance"> <label for="assurance">Une assurance incendie</label></p>
+			</fieldset>
+
+			<fieldset class="champ disponibilites">
+				<legend>Quand peut-on vous rappeler ?</legend>
+				<p><input type="checkbox" name="rappel" id="matin" value="matin"> <label for="matin">Le matin</label></p>
+				<p><input type="checkbox" name="rappel" id="soir" value="soir"> <label for="soir">Le soir</label></p>
+				<p><input type="checkbox" name="rappel" id="pleine-lune" value="pleine-lune"> <label for="pleine-lune">Les nuits de pleine lune</label></p>
+			</fieldset>
+
+			<p class="champ">
+				<label for="dragon">Dragon souhaité</label>
+				<select id="dragon" name="dragon">
+					<option value="">Sans préférence</option>
+					<optgroup label="Dorment presque tout le temps">
+						<option>Gérard</option>
+						<option>Kévin</option>
+						<option>Marguerite</option>
+						<option>Anselme</option>
+					</optgroup>
+					<optgroup label="Crachent encore du feu">
+						<option>Josiane</option>
+						<option>Raoul</option>
+						<option>Berthe</option>
+						<option>Tiburce</option>
+					</optgroup>
+				</select>
+			</p>
+
+			<p class="champ">
+				<label for="foyer">Adresse du futur foyer du dragon</label>
+				<textarea id="foyer" name="foyer" rows="2" autocomplete="street-address"></textarea>
+			</p>
+
+			<fieldset class="champ">
+				<legend>Adresse de livraison des croquettes</legend>
+				<p><input type="checkbox" id="meme-adresse" name="meme-adresse"> <label for="meme-adresse">Identique à l'adresse du foyer</label></p>
+				<p><label for="livraison">Adresse de livraison</label><br>
+				<textarea id="livraison" name="livraison" rows="2" autocomplete="street-address"></textarea></p>
+			</fieldset>
+
+			<p class="champ">
+				<label for="visite">Date de visite (obligatoire, format : JJ/MM/AAAA)</label>
+				<input id="visite" name="visite" type="text" required>
+			</p>
+
+			<p class="champ">
+				<label for="robot">Question anti-robot : combien font deux dragons plus un dragon ? (obligatoire, en chiffres)</label>
+				<input id="robot" name="robot" type="text" required>
+			</p>
+
+			<p class="champ">
+				<input type="checkbox" id="confirmation" name="confirmation" required>
+				<label for="confirmation">J'ai relu ma demande et je confirme l'adoption (obligatoire)</label>
+			</p>
+
+			<p><button type="submit" id="envoyer">Envoyer ma demande d'adoption</button></p>
+		</form>
+
+		<p>Déjà candidat ? Suivez votre demande dans l'<a href="espace.html">espace adoptant</a>.</p>
+	</main>
+
+	<footer class="pied">
+		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
+		<ul class="pied-liens">
+			<li><a href="plan-du-site.html">Plan du site</a></li>
+			<li><a href="recherche.html">Rechercher</a></li>
+			<li><a href="mentions.html#aide">Besoin d'aide ?</a></li>
+			<li><a href="mentions.html">Mentions légales</a></li>
+			<li><a href="direct.html">Gérard en direct</a></li>
+			<li><a href="livre-d-or.html">Livre d'or</a></li>
+			<li><a href="reglement.html">Règlement du refuge</a></li>
+			<li><a href="../">Présentation de la démonstration</a></li>
+			<li><a href="../avant/adopter.html">Cette page, avant correction</a></li>
+			<li><a href="../apres/adopter.html">Cette page, après correction</a></li>
+			<li><a href="../corrige/adopter">Corrigé et rapports de cette page</a></li>
+		</ul>
+	</footer>
+</body>
+</html>

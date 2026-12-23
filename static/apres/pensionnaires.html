@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Nos pensionnaires - Le Refuge des Vieilles Flammes</title>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="refuge.css">
+	<link rel="stylesheet" href="conte.css">
+	<script src="refuge.js" defer></script>
+</head>
+<body>
+	<a class="evitement" href="#contenu">Aller au contenu</a>
+
+	<header class="entete">
+		<p class="marque">Le Refuge des Vieilles Flammes</p>
+		<button type="button" class="menu-bouton" aria-expanded="true" aria-controls="menu">Menu</button>
+		<nav id="menu" class="menu" aria-label="Menu principal">
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="pensionnaires.html" aria-current="page">Nos pensionnaires</a></li>
+				<li><a href="visites.html">Visites et tarifs</a></li>
+				<li><a href="adopter.html">Adopter un dragon</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main id="contenu" class="contenu" tabindex="-1">
+		<h1>Nos pensionnaires</h1>
+
+		<p>Chaque dragon est vacciné, vermifugé et détartré. Vérifiez son humeur avant d'entrer dans l'enclos.</p>
+
+		<h2>Qui dort, qui crache</h2>
+		<div class="tableau" role="region" aria-labelledby="titre-tableau" tabindex="0">
+			<table>
+				<caption id="titre-tableau">Les pensionnaires et leur humeur du jour</caption>
+				<thead>
+					<tr>
+						<th scope="col">Nom</th>
+						<th scope="col">Âge</th>
+						<th scope="col">Régime</th>
+						<th scope="col">Humeur</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Gérard</th>
+						<td>412 ans</td>
+						<td>Charbon bio</td>
+						<td><span class="calme">Dort</span></td>
+					</tr>
+					<tr>
+						<th scope="row">Josiane</th>
+						<td>655 ans</td>
+						<td>Piment, chevaliers</td>
+						<td><span class="feu">Crache du feu</span></td>
+					</tr>
+					<tr>
+						<th scope="row">Kévin</th>
+						<td>203 ans</td>
+						<td>Céréales</td>
+						<td><span class="calme">Dort</span></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h2>Le budget charbon</h2>
+		<figure class="graphique" role="figure" aria-label="Source : le carnet de comptes de Josiane">
+			<img src="../images/charbon.svg" alt="Sacs de charbon consommés par saison. Description détaillée juste après l'image." width="600" height="264">
+			<figcaption>Source : le carnet de comptes de Josiane</figcaption>
+		</figure>
+		<details class="description">
+			<summary>Description détaillée du graphique</summary>
+			<ul>
+				<li>Hiver : 40 sacs</li>
+				<li>Printemps : 25 sacs</li>
+				<li>Été : 10 sacs</li>
+				<li>Automne : 30 sacs</li>
+			</ul>
+		</details>
+
+		<h2>La journée d'un retraité</h2>
+		<ul>
+			<li>10 h : réveil, étirement des ailes</li>
+			<li>11 h : sieste</li>
+			<li>15 h : atelier poterie, cuisson comprise</li>
+			<li>16 h : sieste</li>
+		</ul>
+
+		<h2>Consigne de sécurité</h2>
+		<p>Notre soigneur écossais a tenu à la rédiger lui-même :</p>
+		<blockquote class="consigne" lang="en">
+			<p>Do not pet the dragon before breakfast. Do not pet the dragon after breakfast. Do not be breakfast.</p>
+		</blockquote>
+
+		<h2>Le mot du vétérinaire</h2>
+		<p class="veterinaire">Un dragon âgé perd ses écailles, pas son caractère. Comptez trois sacs de charbon par semaine, un bain de lave tiède par mois et une conversation par jour. Il vous racontera ses batailles. Elles sont toutes vraies, sauf celle du kraken. Venez d'abord faire connaissance : les <a href="visites.html">visites et tarifs</a> sont en ligne.</p>
+		<p><a href="adopter.html">Adopter un de nos pensionnaires</a></p>
+	</main>
+
+	<footer class="pied">
+		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
+		<ul class="pied-liens">
+			<li><a href="plan-du-site.html">Plan du site</a></li>
+			<li><a href="recherche.html">Rechercher</a></li>
+			<li><a href="mentions.html#aide">Besoin d'aide ?</a></li>
+			<li><a href="mentions.html">Mentions légales</a></li>
+			<li><a href="direct.html">Gérard en direct</a></li>
+			<li><a href="livre-d-or.html">Livre d'or</a></li>
+			<li><a href="reglement.html">Règlement du refuge</a></li>
+			<li><a href="../">Présentation de la démonstration</a></li>
+			<li><a href="../avant/pensionnaires.html">Cette page, avant correction</a></li>
+			<li><a href="../apres/pensionnaires.html">Cette page, après correction</a></li>
+			<li><a href="../corrige/pensionnaires">Corrigé et rapports de cette page</a></li>
+		</ul>
+	</footer>
+</body>
+</html>

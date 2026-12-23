@@ -1,0 +1,7 @@
+@import '$lib/ui/fonts/fonts.css';
+@import '$lib/ui/tokens.css';
+@import '$lib/ui/base.css';
+
+body {
+	margin: 0;
+}

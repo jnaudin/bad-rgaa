@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Accueil - Le Refuge des Vieilles Flammes</title>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="refuge.css">
+	<link rel="stylesheet" href="conte.css">
+	<script src="refuge.js" defer></script>
+</head>
+<body class="couverture">
+	<div class="entete">
+		<p class="marque">Le Refuge des Vieilles Flammes</p>
+		<div class="menu-bouton">Menu</div>
+		<div id="menu" class="menu">
+			<ul>
+				<li><a href="index.html" aria-current="page">Accueil</a></li>
+				<li><a href="pensionnaires.html">Nos pensionnaires</a></li>
+				<li><a href="visites.html">Visites et tarifs</a></li>
+				<li><a href="adopter.html">Adopter un dragon</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div id="contenu" class="contenu">
+		<div class="heros">
+			<img src="../images/conte-refuge.svg" alt="" class="heros-image">
+			<div class="braises"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+			<div class="heros-texte">
+				<h1>Le Refuge des Vieilles Flammes</h1>
+				<p>Ils ont gardé des trésors, brûlé des donjons et ronflé trois siècles. Aujourd'hui, ils cherchent un foyer calme, avec une cheminée.</p>
+				<p class="discret">Refuge ouvert toute l'année, sauf pendant la mue.</p>
+			</div>
+		</div>
+		<div><img src="../images/flammeches.svg" alt="flammeches.svg" class="frise"></div>
+
+		<p class="titre">Journée portes ouvertes</p>
+		<p align="center"><strong>F E R M É</strong> le lundi</p>
+		<p><button type="button" id="ouvrir-avertissement">Lire l'avertissement</button></p>
+		<p>Le premier samedi du mois, de 14 h à 18 h. Votre équipement obligatoire :</p>
+		<ul class="equipement">
+			<li><img src="../images/extincteur.svg" width="120" height="120"></li>
+			<li><img src="../images/gants.svg" width="120" height="120"></li>
+			<li><img src="../images/guimauves.svg" width="120" height="120"></li>
+		</ul>
+		<p><a href="visites.html"><img src="../images/fleche.svg" alt="" width="48" height="48"></a></p>
+
+		<p class="titre">Le dragon du moment</p>
+		<div class="carrousel">
+			<p>Astuce : la touche D passe au dragon suivant.</p>
+			<div class="carrousel-commandes">
+				<button type="button" class="carrousel-suivant"><img src="../images/fleche.svg" alt="" width="24" height="24"></button>
+			</div>
+			<div class="diapo">
+				<img src="../images/conte-gerard.svg" alt="" width="400" height="480">
+				<p>Gérard, 412 ans. Aime les mots croisés et les tisanes à 900 degrés.</p>
+			</div>
+			<div class="diapo">
+				<img src="../images/conte-josiane.svg" alt="" width="400" height="480">
+				<p>Josiane, 655 ans. Tricote des écharpes en cotte de mailles.</p>
+			</div>
+			<div class="diapo">
+				<img src="../images/conte-kevin.svg" alt="" width="400" height="480">
+				<p>Kévin, 203 ans. Le petit jeune. Dort vingt-deux heures par jour.</p>
+			</div>
+		</div>
+		<pre class="dessin">
+ z Z   __/\__
+   z  / -    \__
+     &lt;___,     \__
+         \__/\____&gt;</pre>
+		<p>Envie de connaître toute la bande ? Leurs fiches vous attendent.</p>
+		<p><a href="pensionnaires.html">Cliquez ici</a></p>
+
+		<p class="titre">Venir au refuge</p>
+		<p>Prenez le sentier du volcan. Si vos semelles fondent, vous êtes arrivé.</p>
+		<table class="colonnes">
+			<tr><th>Adresse : 1 sentier</th><th>Horaires : tous les jours</th></tr>
+			<tr><td>du volcan,</td><td>sauf le lundi,</td></tr>
+			<tr><td>cratère nord.</td><td>de 14 h à 18 h.</td></tr>
+		</table>
+		<p>Devant la grille, dans l'ordre :</p>
+		<ol class="etapes">
+			<li>Reculez de trois pas, la grille s'ouvre vers vous.</li>
+			<li>Sonnez la cloche.</li>
+			<li>Attendez le grognement.</li>
+		</ol>
+		<iframe src="plan.html" class="plan"></iframe>
+		<p aria-hidden="true">Coup de foudre, ou coup de flamme ? <a href="adopter.html">Déposer une demande d'adoption</a>.</p>
+
+		<p class="titre">À voir aussi</p>
+		<ul class="portes">
+			<li><a href="chiffres.html">Le refuge en chiffres</a></li>
+			<li><a href="cinema.html">Le ciné du volcan</a></li>
+			<li><a href="jeux.html">La salle de jeux</a></li>
+			<li><a href="bienvenue.html">Bienvenue à tous</a></li>
+			<li><a href="musee.html">Le musée de l'Œuf</a></li>
+		</ul>
+
+		<div id="avertissement" class="avertissement" hidden>
+			<p class="titre">Attention, dragons</p>
+			<p>Ce jour-là, les enclos sont ouverts aussi. Gardez vos guimauves à la main.</p>
+			<button type="button" id="fermer-avertissement">Fermer l'avertissement</button>
+		</div>
+	</div>
+
+	<div class="pied">
+		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
+		<ul class="pied-liens">
+			<li><a href="plan-du-site.html">Plan du site</a></li>
+			<li><a href="recherche.html">Rechercher</a></li>
+			<li><a href="mentions.html#aide">Besoin d'aide ?</a></li>
+			<li><a href="mentions.html">Mentions légales</a></li>
+			<li><a href="direct.html">Gérard en direct</a></li>
+			<li><a href="livre-d-or.html">Livre d'or</a></li>
+			<li><a href="../">Présentation de la démonstration</a></li>
+			<li><a href="../avant/index.html">Cette page, avant correction</a></li>
+			<li><a href="../apres/index.html">Cette page, après correction</a></li>
+			<li><a href="../corrige/accueil">Corrigé et rapports de cette page</a></li>
+		</ul>
+	</div>
+
+	<section class="alerte" aria-label="Alerte du refuge">
+		<p>Gérard éternue cette semaine : prévoyez un parapluie ignifugé.</p>
+		<p class="alerte-actions">
+			<a href="visites.html">Voir les consignes</a>
+			<button type="button" class="alerte-fermer" aria-label="Fermer l'alerte">×</button>
+		</p>
+	</section>
+</body>
+</html>

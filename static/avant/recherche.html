@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Rechercher - Le Refuge des Vieilles Flammes</title>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="refuge.css">
+	<link rel="stylesheet" href="conte.css">
+	<script src="refuge.js" defer></script>
+</head>
+<body>
+	<div class="entete">
+		<p class="marque">Le Refuge des Vieilles Flammes</p>
+		<div class="menu-bouton">Menu</div>
+		<div id="menu" class="menu">
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="pensionnaires.html">Nos pensionnaires</a></li>
+				<li><a href="visites.html">Visites et tarifs</a></li>
+				<li><a href="adopter.html">Adopter un dragon</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div id="contenu" class="contenu">
+		<h1>Rechercher</h1>
+
+		<form class="champ raccourci" action="recherche.html" role="search">
+			<label for="q">Rechercher sur le site</label>
+			<input id="q" name="q" type="search">
+			<button type="submit">Lancer la recherche</button>
+		</form>
+
+		<h2>Résultats</h2>
+		<p id="nombre-de-resultats">Saisissez un mot, par exemple « charbon ».</p>
+		<ul id="resultats"></ul>
+	</div>
+
+	<div class="pied">
+		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
+		<ul class="pied-liens">
+			<li><a href="plan-du-site.html">Plan du site</a></li>
+			<li><a href="recherche.html" aria-current="page">Rechercher</a></li>
+			<li><a href="mentions.html#aide">Besoin d'aide ?</a></li>
+			<li><a href="mentions.html">Mentions légales</a></li>
+			<li><a href="direct.html">Gérard en direct</a></li>
+			<li><a href="livre-d-or.html">Livre d'or</a></li>
+			<li><a href="../">Présentation de la démonstration</a></li>
+			<li><a href="../avant/recherche.html">Cette page, avant correction</a></li>
+			<li><a href="../apres/recherche.html">Cette page, après correction</a></li>
+		</ul>
+	</div>
+</body>
+</html>

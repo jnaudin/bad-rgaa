@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2.2 2.2 19.6 19.6" width="24" height="24" fill="none">
+	<!-- A favicon inherits nothing from the page, so it carries its two themes itself. -->
+	<style>
+		:root { --ink: #14120F; }
+		@media (prefers-color-scheme: dark) { :root { --ink: #F3F0EA; } }
+	</style>
+	<path d="M3 3h9v9H3z" fill="var(--ink)"/>
+	<path d="M3 3h18v18H3z" stroke="var(--ink)" stroke-width="1.6"/>
+	<path d="M12 3v18M3 12h18" stroke="var(--ink)" stroke-width="1.6"/>
+</svg>

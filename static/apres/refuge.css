@@ -1,0 +1,528 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: #fffaf3;
+	color: #2b1d14;
+	font: 1.0625rem/1.6 Georgia, 'Times New Roman', serif;
+}
+
+@media (prefers-contrast: more) {
+	body,
+	body *:not(svg, svg *) {
+		background: #fff !important;
+		color: #000 !important;
+		text-shadow: none !important;
+	}
+
+	body a {
+		color: #00008b !important;
+	}
+}
+
+/* The page's own colours, the night sky included, give way to black on white. */
+html.contraste body,
+html.contraste body *:not(svg, svg *) {
+	background: #fff !important;
+	color: #000 !important;
+	text-shadow: none !important;
+}
+
+html.contraste body a {
+	color: #00008b !important;
+	text-decoration-thickness: 2px;
+}
+
+a {
+	color: #8f3205;
+}
+
+h1,
+h2,
+.titre {
+	font-family: 'Trebuchet MS', Verdana, sans-serif;
+	line-height: 1.25;
+}
+
+h1 {
+	font-size: 2rem;
+}
+
+h2,
+.titre {
+	margin: 2.5rem 0 0.75rem;
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+.discret {
+	color: #6b5546;
+}
+
+/* Focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+audio:focus-visible,
+video:focus-visible,
+[tabindex]:focus-visible {
+	outline: 3px solid #1d4e89;
+	outline-offset: 3px;
+}
+
+/* Structure */
+.evitement {
+	position: absolute;
+	left: 1rem;
+	top: -10rem;
+	padding: 0.5rem 1rem;
+	background: #fffaf3;
+}
+
+.evitement:focus {
+	top: 1rem;
+}
+
+.entete,
+.contenu,
+.pied {
+	max-width: 60rem;
+	margin: 0 auto;
+	padding: 1rem;
+}
+
+.entete {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	border-bottom: 4px solid #d9762b;
+}
+
+.marque {
+	margin: 0;
+	font: 700 1.25rem/1.25 'Trebuchet MS', Verdana, sans-serif;
+}
+
+.menu {
+	flex-basis: 100%;
+}
+
+.menu ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.menu a[aria-current] {
+	font-weight: 700;
+	text-decoration-thickness: 3px;
+}
+
+.pied {
+	margin-top: 3rem;
+	border-top: 1px solid #8a6d5a;
+}
+
+.pied-liens {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+
+button,
+.menu-bouton {
+	padding: 0.5rem 1rem;
+	border: 2px solid #8f3205;
+	background: #8f3205;
+	color: #fff;
+	font: 700 1rem/1.5 'Trebuchet MS', Verdana, sans-serif;
+	cursor: pointer;
+}
+
+/* Accueil */
+.ferme {
+	text-align: center;
+}
+
+.ferme strong {
+	letter-spacing: 0.5em;
+	text-transform: uppercase;
+}
+
+.dessin {
+	font: 1rem/1.2 monospace;
+}
+
+.avertissement {
+	max-width: 30rem;
+	padding: 1.5rem;
+	border: 4px solid #b3261e;
+	background: #fffaf3;
+	color: #2b1d14;
+}
+
+.avertissement h2 {
+	margin-top: 0;
+}
+
+.frise {
+	display: block;
+	width: 100%;
+}
+
+.equipement {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+
+.equipement img {
+	display: block;
+	width: 6rem;
+}
+
+.carrousel {
+	padding: 1rem;
+	background: #f6e3cb;
+}
+
+.carrousel-commandes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.etapes {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0;
+	list-style: none;
+}
+
+.colonnes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 3rem;
+}
+
+.plan {
+	display: block;
+	width: 100%;
+	height: 18rem;
+	border: 2px solid #8a6d5a;
+}
+
+.plan-page {
+	padding: 0 1rem;
+}
+
+/* Pensionnaires */
+.tableau {
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+caption {
+	padding: 0.5rem 0;
+	font-style: italic;
+	text-align: left;
+}
+
+th,
+td {
+	padding: 0.5rem 0.75rem;
+	border: 1px solid #8a6d5a;
+	text-align: left;
+}
+
+thead th {
+	background: #f6e3cb;
+	font-weight: 700;
+}
+
+.calme {
+	color: #1b6e3c;
+	font-weight: 700;
+}
+
+.feu {
+	color: #b3261e;
+	font-weight: 700;
+}
+
+.consigne {
+	margin-left: 0;
+	padding-left: 1rem;
+	border-left: 4px solid #d9762b;
+	font-size: 1.25rem;
+}
+
+.consigne p {
+	margin: 0;
+}
+
+.veterinaire {
+	max-width: 56rem;
+}
+
+.graphique {
+	margin: 1rem 0;
+}
+
+/* Visites */
+.promo {
+	padding: 1rem;
+	background: #2b1d14;
+	color: #fff;
+	font: 700 1.5rem/1.25 'Trebuchet MS', Verdana, sans-serif;
+	text-align: center;
+}
+
+.aide,
+.description,
+.transcription {
+	margin: 1rem 0;
+}
+
+summary {
+	padding: 0.25rem 0;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+audio {
+	width: 100%;
+	max-width: 28rem;
+}
+
+.retrait {
+	margin-left: 2.5rem;
+}
+
+.avis {
+	margin: 1rem 0;
+	padding-left: 1rem;
+	border-left: 4px solid #d9762b;
+	font-style: italic;
+}
+
+.raccourci button {
+	margin-top: 0.75rem;
+}
+
+/* Chiffres, cinéma et jeux */
+.carte {
+	display: block;
+	max-width: 100%;
+}
+
+.carte-commandes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.caresse {
+	max-width: 20rem;
+	touch-action: pan-y;
+}
+
+.loupe {
+	max-width: 20rem;
+	overflow: hidden;
+	touch-action: none;
+}
+
+.loupe img {
+	transform-origin: center;
+}
+
+.clavier-virtuel {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.clavier-virtuel button[aria-pressed='true'] {
+	background: #fff;
+	color: #8f3205;
+	text-decoration: underline;
+}
+
+.emoticone {
+	font-family: system-ui, sans-serif;
+	white-space: nowrap;
+}
+
+/* Formulaire */
+.champ {
+	margin: 1.25rem 0;
+}
+
+fieldset.champ {
+	border: 1px solid #8a6d5a;
+}
+
+.champ label {
+	font-weight: 700;
+}
+
+.champ select,
+.champ textarea,
+.champ input:not([type='radio'], [type='checkbox']) {
+	display: block;
+	width: 100%;
+	max-width: 28rem;
+	margin-top: 0.25rem;
+	padding: 0.5rem;
+	border: 2px solid #8a6d5a;
+	background: #fff;
+	color: #2b1d14;
+	font: inherit;
+}
+
+.champ input::placeholder {
+	color: #6b5546;
+	opacity: 1;
+}
+
+.champ > .erreur {
+	display: block;
+}
+
+.erreurs,
+.erreur {
+	color: #b3261e;
+	font-weight: 700;
+}
+
+.succes {
+	color: #1b6e3c;
+	font-weight: 700;
+}
+
+.lecteur-commandes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 0.5rem;
+}
+
+.lecteur-reglages label {
+	display: block;
+	margin-top: 0.5rem;
+}
+
+.ambiance {
+	margin-bottom: 1rem;
+}
+
+/* Alerte */
+.alerte {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.5rem 1rem;
+	background: #2b1d14;
+	color: #fffaf3;
+}
+
+.alerte p {
+	margin: 0;
+}
+
+.alerte-actions {
+	display: flex;
+	flex-shrink: 0;
+	gap: 0.25rem;
+	align-items: center;
+}
+
+.alerte a {
+	padding: 0.25rem 0;
+	color: inherit;
+}
+
+.alerte-fermer {
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	font-size: 1.5rem;
+	line-height: 1;
+}
+
+html:has(.alerte:not([hidden])) {
+	scroll-padding-bottom: calc(var(--alerte, 5rem) + 1rem);
+}
+
+body:has(.alerte:not([hidden])) {
+	padding-bottom: calc(var(--alerte, 5rem) + 1rem);
+}
+
+/* Carte souvenir */
+.carte-boutons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.carte-apercu:not(:empty) {
+	margin-top: 1rem;
+	padding: 1rem;
+	border: 2px solid #8f3205;
+}
+
+.carte-simple {
+	background: #fff;
+	color: #1d1d1d;
+}
+
+.carte-parchemin {
+	background: #f6e3cb;
+	color: #3a2a1a;
+	font-family: 'Palatino Linotype', Palatino, serif;
+	font-style: italic;
+}
+
+.carte-flammes {
+	background: linear-gradient(#fff2e0, #ffd9b0);
+	color: #4a1d05;
+}

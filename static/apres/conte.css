@@ -1,0 +1,411 @@
+/* The night tale look, on top of refuge.css: the home page is the cover, the other pages are parchment sheets. */
+@font-face {
+	font-family: Almendra;
+	font-weight: 700;
+	font-display: swap;
+	src: url('../polices/almendra-700.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: Alegreya;
+	font-weight: 400 900;
+	font-display: swap;
+	src: url('../polices/alegreya.woff2') format('woff2');
+}
+
+body {
+	background: #17112b url('../images/ciel.svg') top center / max(100rem, 100%) auto no-repeat;
+	color: #f6ecdc;
+	font: 1.1875rem/1.6 Alegreya, Georgia, serif;
+}
+
+a {
+	color: #ffc36b;
+	text-underline-offset: 0.2em;
+}
+
+h1,
+h2,
+.titre,
+.marque {
+	font-family: Almendra, Georgia, serif;
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+h1 {
+	font-size: clamp(2.25rem, 1.75rem + 2vw, 3.25rem);
+}
+
+h2,
+.titre {
+	margin: 3rem 0 1rem;
+	font-size: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+}
+
+button,
+.menu-bouton {
+	padding: 0.5rem 1.25rem;
+	border-radius: 2rem;
+	font: 700 1.0625rem/1.4 Alegreya, Georgia, serif;
+}
+
+.evitement {
+	color: #8f3205;
+}
+
+/* Header and footer, on the night sky */
+.entete {
+	position: relative;
+	z-index: 1;
+	border: 0;
+}
+
+.marque {
+	font-size: 1.625rem;
+}
+
+.menu-bouton {
+	border-color: #ffb35c;
+	background: #ffb35c;
+	color: #24143c;
+}
+
+.menu-bouton:hover {
+	border-color: #ffd27a;
+	background: #ffd27a;
+}
+
+.pied {
+	border-color: #8d7fb5;
+}
+
+.pied .discret,
+.heros .discret {
+	color: #cabfdd;
+}
+
+.entete :focus-visible,
+.pied :focus-visible,
+.couverture :focus-visible {
+	outline-color: #ffd27a;
+}
+
+/* Parchment sheet */
+body:not(.couverture) {
+	padding: 0 0.5rem;
+}
+
+body:not(.couverture) .contenu {
+	margin-top: 1rem;
+	padding: clamp(1.25rem, 4vw, 3rem);
+	border-radius: 1.5rem;
+	background: #fffaf3;
+	box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 50%);
+	color: #2b1d14;
+}
+
+:where(.contenu) a {
+	color: #8f3205;
+}
+
+:where(.contenu) h1 {
+	margin-top: 0;
+}
+
+:where(.contenu) h2,
+:where(.contenu) .titre {
+	color: #7a2e0e;
+}
+
+.promo {
+	border-radius: 1rem;
+	background: #24143c;
+	color: #ffd27a;
+	font-family: Almendra, Georgia, serif;
+}
+
+/* The map is framed in a parchment page, so it stays light. */
+body.plan-page {
+	padding: 0 1rem;
+	background: #fffaf3;
+	color: #2b1d14;
+}
+
+.plan-page a {
+	color: #8f3205;
+}
+
+/* Cover */
+:where(.couverture) {
+	font-size: 1.25rem;
+}
+
+:where(.couverture) .contenu a {
+	color: #ffc36b;
+}
+
+:where(.couverture) h1 {
+	margin: 0;
+	font-size: clamp(2.75rem, 1.5rem + 5vw, 5.25rem);
+}
+
+:where(.couverture) h2,
+:where(.couverture) .titre {
+	margin: 4.5rem 0 1.25rem;
+	color: #ffd27a;
+	font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+}
+
+:where(.couverture) button {
+	padding: 0.625rem 1.375rem;
+	border: 2px solid #ffb35c;
+	background: #ffb35c;
+	color: #24143c;
+	font-size: 1.125rem;
+}
+
+:where(.couverture) button:hover {
+	border-color: #ffd27a;
+	background: #ffd27a;
+}
+
+:where(.couverture) .entete,
+:where(.couverture) .pied {
+	max-width: 76rem;
+}
+
+/* Page grid: the hero goes edge to edge, the rest stays in a column. */
+:where(.couverture) .contenu {
+	display: grid;
+	grid-template-columns: minmax(1rem, 1fr) minmax(0, 68rem) minmax(1rem, 1fr);
+	max-width: none;
+	padding: 0;
+}
+
+:where(.couverture) .contenu > * {
+	grid-column: 2;
+}
+
+:where(.couverture) .contenu > .heros {
+	grid-column: 1 / -1;
+}
+
+/* Hero */
+:where(.couverture) .heros {
+	position: relative;
+	margin-top: -5.5rem;
+	padding-top: 7rem;
+	overflow: hidden;
+	background: linear-gradient(#17112b, #2b1c4d);
+	color: #f6ecdc;
+}
+
+:where(.couverture) .heros-texte {
+	position: relative;
+	padding: 1rem;
+}
+
+:where(.couverture) .heros-image {
+	display: block;
+	width: 100%;
+	min-height: 18rem;
+	object-fit: cover;
+	object-position: 75% 100%;
+}
+
+@media (min-width: 64rem) {
+	:where(.couverture) .heros {
+		display: flex;
+		align-items: center;
+		min-height: min(52rem, 92vh);
+		padding-bottom: 9rem;
+	}
+
+	:where(.couverture) .heros-texte {
+		width: min(76rem, 100%);
+		margin: 0 auto;
+	}
+
+	:where(.couverture) .heros-texte > * {
+		max-width: min(34rem, 44vw);
+	}
+
+	/* Sized by the width, so the bright parts never slide under enlarged text. */
+	:where(.couverture) .heros-image {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		height: auto;
+	}
+}
+
+/* Embers: slow, small, and never flashing. */
+:where(.couverture) .braises span {
+	position: absolute;
+	bottom: -1rem;
+	width: 0.375rem;
+	height: 0.375rem;
+	border-radius: 50%;
+	background: #ff9d4d;
+	animation: braise 14s linear infinite;
+}
+
+:where(.couverture) .braises span:nth-child(1) { left: 48%; }
+:where(.couverture) .braises span:nth-child(2) { left: 55%; animation-delay: -3s; animation-duration: 17s; }
+:where(.couverture) .braises span:nth-child(3) { left: 61%; animation-delay: -8s; }
+:where(.couverture) .braises span:nth-child(4) { left: 67%; animation-delay: -5s; animation-duration: 19s; }
+:where(.couverture) .braises span:nth-child(5) { left: 74%; animation-delay: -11s; animation-duration: 16s; }
+:where(.couverture) .braises span:nth-child(6) { left: 82%; animation-delay: -1s; animation-duration: 21s; }
+:where(.couverture) .braises span:nth-child(7) { left: 89%; animation-delay: -7s; }
+:where(.couverture) .braises span:nth-child(8) { left: 95%; animation-delay: -13s; animation-duration: 18s; }
+
+@keyframes braise {
+	from {
+		transform: translate(0, 0);
+		opacity: 0.9;
+	}
+
+	50% {
+		transform: translate(1.75rem, -22rem);
+	}
+
+	to {
+		transform: translate(-0.75rem, -44rem);
+		opacity: 0;
+	}
+}
+
+:where(.couverture) .braises.arret span {
+	animation-play-state: paused;
+}
+
+:where(.couverture) .frise {
+	width: min(30rem, 80%);
+	margin: 3.5rem auto 0;
+}
+
+/* Open day */
+:where(.couverture) .ferme {
+	font-size: 1.375rem;
+}
+
+:where(.couverture) .equipement {
+	gap: 2rem;
+	margin: 1.5rem 0;
+}
+
+:where(.couverture) .equipement li {
+	padding: 2rem;
+	border: 3px solid #ffb35c;
+	border-radius: 50%;
+	background: #f6e3cb;
+}
+
+:where(.couverture) .equipement img {
+	width: 7rem;
+}
+
+:where(.couverture) .contenu a img {
+	padding: 0.5rem;
+	border-radius: 50%;
+	background: #f6e3cb;
+}
+
+/* Dragon of the moment: a collector card */
+:where(.couverture) .carrousel {
+	padding: clamp(1rem, 4vw, 3rem);
+	border: 1px solid #8d7fb5;
+	border-radius: 1.5rem;
+	background: #2b1f50;
+	color: #f6ecdc;
+}
+
+:where(.couverture) .diapo:not([hidden]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.5rem 3rem;
+}
+
+:where(.couverture) .diapo img {
+	width: 18rem;
+	border: 0.5rem solid #ffd27a;
+	border-radius: 1rem;
+	box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 45%);
+}
+
+:where(.couverture) .diapo p {
+	flex: 1 1 16rem;
+	font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+	line-height: 1.35;
+}
+
+:where(.couverture) .dessin {
+	justify-self: start;
+	margin: 3rem 0 0;
+	padding: 1.25rem 1.75rem;
+	border-radius: 0.75rem;
+	background: #f6e3cb;
+	color: #2b1d14;
+}
+
+/* Getting there */
+:where(.couverture) .etapes {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+:where(.couverture) .etapes li {
+	flex: 1 1 14rem;
+	padding: 1.25rem 1.5rem;
+	border-left: 4px solid #ffb35c;
+	border-radius: 0.5rem;
+	background: #2b1f50;
+	color: #f6ecdc;
+}
+
+:where(.couverture) .plan {
+	border: 0.5rem solid #ffd27a;
+	border-radius: 1rem;
+	background: #fffaf3;
+}
+
+/* Doors to the other pages */
+:where(.couverture) .portes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	gap: 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+:where(.couverture) .portes a {
+	display: block;
+	height: 100%;
+	padding: 1.5rem;
+	border: 1px solid #8d7fb5;
+	border-radius: 1rem;
+	background: #2b1f50;
+	font-size: 1.375rem;
+	font-weight: 700;
+}
+
+:where(.couverture) .portes a:hover {
+	border-color: #ffd27a;
+	background: #3a2a68;
+}
+
+/* Warning */
+:where(.couverture) .avertissement {
+	border: 0.375rem solid #b3261e;
+	border-radius: 1rem;
+}
+
+:where(.couverture) .avertissement h2,
+:where(.couverture) .avertissement .titre {
+	margin: 0;
+	color: #8f2018;
+	font-size: 2rem;
+}

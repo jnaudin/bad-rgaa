@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Visites et tarifs - Le Refuge des Vieilles Flammes</title>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="refuge.css">
+	<link rel="stylesheet" href="conte.css">
+	<script src="refuge.js" defer></script>
+</head>
+<body>
+	<div class="entete">
+		<p class="marque">Le Refuge des Vieilles Flammes</p>
+		<div class="menu-bouton">Menu</div>
+		<div id="menu" class="menu">
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="pensionnaires.html">Nos pensionnaires</a></li>
+				<li><a href="visites.html" aria-current="page">Visites et tarifs</a></li>
+				<li><a href="adopter.html">Adopter un dragon</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div id="contenu" class="contenu">
+		<h1>Visites et tarifs</h1>
+
+		<p>La visite dure une heure. Les dragons n'ont pas d'horaires, ils ont des humeurs.</p>
+
+		<h2>Les tarifs</h2>
+		<div class="tableau" role="region" aria-labelledby="titre-tarifs" tabindex="0">
+			<p id="titre-tarifs" class="titre-tableau">Tarifs par visiteur.</p>
+			<table>
+				<thead>
+					<tr>
+						<th id="visiteur" rowspan="2">Visiteur</th>
+						<th id="basse" colspan="2">Basse saison</th>
+						<th id="haute" colspan="2">Haute saison</th>
+					</tr>
+					<tr>
+						<th id="semaine-basse">Semaine</th>
+						<th id="weekend-basse">Week-end</th>
+						<th id="semaine-haute">Semaine</th>
+						<th id="weekend-haute">Week-end</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th id="adulte">Adulte</th>
+						<td>8 €</td>
+						<td>12 €</td>
+						<td>14 €</td>
+						<td>20 €</td>
+					</tr>
+					<tr>
+						<th id="enfant">Enfant</th>
+						<td>4 €</td>
+						<td>6 €</td>
+						<td>7 €</td>
+						<td>10 €</td>
+					</tr>
+					<tr>
+						<th id="chevalier">Chevalier en armure</th>
+						<td>30 €</td>
+						<td>40 €</td>
+						<td>50 €</td>
+						<td>60 €</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<p><img src="../images/pleine-lune.png" alt="Soirs de pleine lune : moitié prix" width="640" height="80"></p>
+		<button type="button" class="infobulle">Pourquoi les chevaliers paient-ils plus cher ? <span>L'armure attire les dragons. Le supplément couvre le débosselage.</span></button>
+
+		<h2>Les visites de samedi</h2>
+		<p>Les horaires écrits en gros sont complets.</p>
+		<ul>
+			<li>14 h</li>
+			<li class="gros">15 h</li>
+			<li>16 h</li>
+			<li class="gros">17 h</li>
+		</ul>
+
+		<h2>Le point de départ</h2>
+		<p>La visite part des bains de lave, au numéro 4 du plan.</p>
+		<iframe src="plan.html" title="iframe" class="plan"></iframe>
+
+		<h2>Avant d'entrer</h2>
+		<p>Ouvrez bien les oreilles, puis les yeux.</p>
+		<audio src="../sons/ronflement.mp3"></audio>
+		<div class="lecture">▶</div>
+		<p>Dans l'enclos, respectez ce panneau :</p>
+		<p><img src="../images/vol-de-nuit.svg" alt="Panneau" width="120" height="120"></p>
+		<blockquote>
+			<p>Les enfants restent à moins d'un mètre d'un adulte, et à plus de dix mètres de Josiane.</p>
+		</blockquote>
+		<p><a href="../documents/reglement.pdf">Règlement du refuge (PDF, 1 ko)</a></p>
+
+		<h2>Ils ont survécu</h2>
+		<p>Le comte de Brûlepourpoint, venu en juin :</p>
+		<div class="avis">
+			<p>Accueil chaleureux. Très chaleureux. Mes sourcils repoussent bien.</p>
+		</div>
+
+		<h2>Et maintenant ?</h2>
+		<p class="champ raccourci">
+			<label for="destination">Liste</label>
+			<select id="destination">
+				<option value="visites.html">Cette page</option>
+				<option value="pensionnaires.html">Nos pensionnaires</option>
+				<option value="adopter.html">Adopter un dragon</option>
+			</select>
+		</p>
+	</div>
+
+	<div class="pied">
+		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
+		<ul class="pied-liens">
+			<li><a href="plan-du-site.html">Plan du site</a></li>
+			<li><a href="recherche.html">Rechercher</a></li>
+			<li><a href="mentions.html#aide">Besoin d'aide ?</a></li>
+			<li><a href="mentions.html">Mentions légales</a></li>
+			<li><a href="direct.html">Gérard en direct</a></li>
+			<li><a href="livre-d-or.html">Livre d'or</a></li>
+			<li><a href="../">Présentation de la démonstration</a></li>
+			<li><a href="../avant/visites.html">Cette page, avant correction</a></li>
+			<li><a href="../apres/visites.html">Cette page, après correction</a></li>
+			<li><a href="../corrige/visites">Corrigé et rapports de cette page</a></li>
+		</ul>
+	</div>
+</body>
+</html>

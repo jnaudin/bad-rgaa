@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 264" font-family="Trebuchet MS, Verdana, sans-serif" font-size="20" font-weight="700" fill="#2b1d14" text-anchor="middle">
+	<rect width="600" height="264" fill="#fffaf3"/>
+	<rect x="70" y="60" width="80" height="160" fill="#8f3205"/>
+	<text x="110" y="50">40</text>
+	<text x="110" y="246">Hiver</text>
+	<rect x="205" y="120" width="80" height="100" fill="#8f3205"/>
+	<text x="245" y="110">25</text>
+	<text x="245" y="246">Printemps</text>
+	<rect x="340" y="180" width="80" height="40" fill="#8f3205"/>
+	<text x="380" y="170">10</text>
+	<text x="380" y="246">Été</text>
+	<rect x="475" y="100" width="80" height="120" fill="#8f3205"/>
+	<text x="515" y="90">30</text>
+	<text x="515" y="246">Automne</text>
+	<path d="M40 220h520" stroke="#2b1d14" stroke-width="3"/>
+</svg>

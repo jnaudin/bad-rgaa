@@ -1,0 +1,281 @@
+/*
+	Copied from the rgaa.dev design system, which generates it from its token files.
+
+	Direction "Encre chaude": warm paper and warm ink, no image, no gradient, no
+	drop shadow; structure comes from the line and the empty space. Every colour
+	carries its contrast ratio, measured on its own background. The dark set is
+	drawn, not inverted. Colour never carries meaning alone (criterion 3.1).
+*/
+
+/* No data-theme means: follow the system. An explicit choice on <html> wins over it. */
+
+:root {
+	color-scheme: light dark;
+	/* The page. A slightly warm white, not a pure one: three points of contrast given up against ink (17.92:1 instead of 21:1) for an interface that does not burn the eyes after three hours of audit. */
+	--rl-bg: #fbfaf8;
+	/* An element laid on the page: a card, a field, a button's own background. */
+	--rl-surface: #ffffff;
+	/* A hollow: a table header, an inert zone, a control that is busy. */
+	--rl-sunken: #f4f2ee;
+	/* Body text. Ink black rather than absolute black. */
+	--rl-ink: #14120f; /* 17.92:1 on --rl-bg, 18.69:1 on --rl-surface, 16.72:1 on --rl-sunken */
+	/* Captions and metadata. Balanced by measurement across the two sets: 7.33:1 light, 7.32:1 dark. */
+	--rl-ink-soft: #57534c; /* 7.32:1 on --rl-bg, 7.64:1 on --rl-surface, 6.83:1 on --rl-sunken */
+	/* Text on a filled surface: a primary button, a status toggle that is pressed. */
+	--rl-on-fill: #ffffff; /* 10.34:1 on --rl-action, 7.07:1 on --rl-nc, 7.90:1 on --rl-c, 7.64:1 on --rl-na, 7.48:1 on --rl-attention */
+	/* The ordinary hairline, 1px. It carries no information and stays below 3:1 on purpose; a control never uses it as its edge. */
+	--rl-line: #d9d5cd; /* 1.46:1 on --rl-surface */
+	/* A line of structure, 1.5px: the rule under a section heading, the top of a table. */
+	--rl-line-strong: #14120f; /* 17.92:1 on --rl-bg */
+	/* The edge of a control: button, field, list. Distinct from the hairline for a measured reason: the hairline gives 1.46:1 on the surface, fine for a separator, not for what bounds an interactive element, which criterion 3.3 wants at 3:1. Born in the extension panel, where the defect was measured on twenty-three controls. */
+	--rl-line-control: #8f8779; /* 3.55:1 on --rl-surface, 3.17:1 on --rl-sunken, 3.40:1 on --rl-bg */
+	/* Reserved for what can be activated: links, primary buttons, the current item. Never decorative. */
+	--rl-action: #1b3a8c; /* 9.91:1 on --rl-bg, 10.34:1 on --rl-surface */
+	--rl-action-hover: #142c6b; /* 12.56:1 on --rl-bg, 13.10:1 on --rl-surface */
+	/* Non-conforme. Also the colour of a destructive action, because it shares the meaning: this damages. */
+	--rl-nc: #a32e1e; /* 6.78:1 on --rl-bg, 7.07:1 on --rl-surface, 6.33:1 on --rl-sunken */
+	/* Conforme. */
+	--rl-c: #1e5c3f; /* 7.57:1 on --rl-bg, 7.90:1 on --rl-surface, 7.06:1 on --rl-sunken */
+	/* Non applicable. The neutral ink: an absence of verdict, not a judgement. */
+	--rl-na: #57534c; /* 7.32:1 on --rl-bg */
+	/* Non testé. Same ink as non applicable; the chip distinguishes it with a dashed edge, never with a hue. */
+	--rl-nt: #57534c; /* 7.32:1 on --rl-bg */
+	/* An answer to check again: neither a verdict nor its absence, but work that remains. Came from the extension panel, where it used to be written by hand in one hue for both themes. */
+	--rl-attention: #7a4a00; /* 7.17:1 on --rl-bg, 7.48:1 on --rl-surface, 6.69:1 on --rl-sunken */
+	/* A derogated criterion, which a report must tell apart from a non applicable one without giving it the hue of a verdict. Always accompanied by the ⊘ symbol and the word. */
+	--rl-derogation: #a15c00; /* 4.97:1 on --rl-bg, 5.18:1 on --rl-surface, 4.64:1 on --rl-sunken */
+	/* The background of a row or a control under the pointer. Hovering darkens on the light set and lightens on the dark set; both values come from the set itself. */
+	--rl-hover: #f4f2ee;
+	/* The surface an audited image is viewed on. It does not follow the theme: a transparent logo or a dark pictogram must read as on paper, or the auditor judges an image they cannot see. */
+	--rl-canvas: #ffffff;
+	/* Text on the viewing surface. Does not follow the theme either, for the same reason. */
+	--rl-canvas-ink: #14120f; /* 18.69:1 on --rl-canvas */
+	/* The veil under a modal. The one place translucency is allowed: it must show that the dialog sits on the page and not in its place, and it never sits under text of ours. */
+	--rl-backdrop: #14120f8c;
+	/* The focus ring. The action colour, never a state colour: a red ring on a field would read as an error. */
+	--rl-focus: #1b3a8c; /* 9.91:1 on --rl-bg, 10.34:1 on --rl-surface */
+	--rl-focus-width: 2px;
+	/* Offset so the ring stays readable on an element with a filled background. */
+	--rl-focus-offset: 2px;
+	--rl-radius: 2px;
+	--rl-radius-none: 0;
+	--rl-border: 1px;
+	--rl-border-strong: 1.5px;
+	--rl-font-sans: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--rl-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+	--rl-weight-regular: 400;
+	--rl-weight-bold: 700;
+	--rl-text-xs: 0.75rem;
+	--rl-text-sm: 0.875rem;
+	--rl-text-base: 1rem;
+	--rl-text-lg: 1.125rem;
+	--rl-text-xl: 1.375rem;
+	--rl-text-2xl: 1.75rem;
+	--rl-text-3xl: 2.25rem;
+	--rl-display: clamp(2rem, 5.4vw, 3.3rem);
+	/* Was 750, which no browser could render with a font that ships 400 and 700. */
+	--rl-display-weight: 700;
+	--rl-display-tracking: -0.038em;
+	--rl-display-leading: 1;
+	/* 3xl headings. */
+	--rl-leading-tight: 1.1;
+	/* 2xl headings. */
+	--rl-leading-snug: 1.15;
+	/* xl headings. */
+	--rl-leading-heading: 1.2;
+	--rl-leading-body: 1.6;
+	/* A table row. Line height and min height at the same value, or two neighbouring rows land half a pixel apart. */
+	--rl-leading-row: 1.4rem;
+	--rl-tracking-tight: -0.02em;
+	/* Uppercase table headers in a report. */
+	--rl-tracking-label: 0.08em;
+	/* The label under a figure. */
+	--rl-tracking-stat: 0.09em;
+	/* The small line above a title. */
+	--rl-tracking-eyebrow: 0.16em;
+	--rl-measure-prose: 58ch;
+	--rl-measure-wide: 70ch;
+	--rl-measure-stat: 34ch;
+	--rl-space-0: 0;
+	--rl-space-1: 0.25rem;
+	--rl-space-2: 0.5rem;
+	--rl-space-3: 0.75rem;
+	--rl-space-4: 1rem;
+	--rl-space-5: 1.25rem;
+	--rl-space-6: 1.5rem;
+	--rl-space-8: 2rem;
+	--rl-space-10: 2.5rem;
+	--rl-space-12: 3rem;
+	--rl-space-16: 4rem;
+	--rl-space-20: 5rem;
+	--rl-space-24: 6rem;
+	--rl-space-half: 0.125rem;
+	--rl-space-1-5: 0.375rem;
+	--rl-space-2-5: 0.625rem;
+	--rl-icon-sm: 1rem;
+	--rl-icon-md: 1.25rem;
+	--rl-icon-lg: 1.5rem;
+	--rl-control-sm: 2rem;
+	--rl-control-md: 2.5rem;
+	--rl-control-lg: 3rem;
+	/* The smallest pointer target, WCAG 2.2 criterion 2.5.8, and what a 320px panel can afford. */
+	--rl-target-min: 24px;
+	--rl-container-prose: 48rem;
+	--rl-container-wide: 72rem;
+	--rl-z-sticky: 10;
+	--rl-z-drawer: 30;
+	--rl-z-busy: 40;
+	--rl-z-skip: 50;
+	--rl-z-modal: 60;
+	--rl-z-toast: 70;
+	--rl-z-furniture: 2147483000;
+	/* A border or a background changing under the pointer. */
+	--rl-duration-fast: 120ms;
+	--rl-duration-base: 200ms;
+	/* One turn of the busy ring. */
+	--rl-duration-spin: 900ms;
+	--rl-ease: ease;
+	--rl-ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme='light'] {
+	color-scheme: light;
+	--rl-bg: #fbfaf8;
+	--rl-surface: #ffffff;
+	--rl-sunken: #f4f2ee;
+	--rl-ink: #14120f; /* 17.92:1 on --rl-bg, 18.69:1 on --rl-surface, 16.72:1 on --rl-sunken */
+	--rl-ink-soft: #57534c; /* 7.32:1 on --rl-bg, 7.64:1 on --rl-surface, 6.83:1 on --rl-sunken */
+	--rl-on-fill: #ffffff; /* 10.34:1 on --rl-action, 7.07:1 on --rl-nc, 7.90:1 on --rl-c, 7.64:1 on --rl-na, 7.48:1 on --rl-attention */
+	--rl-line: #d9d5cd; /* 1.46:1 on --rl-surface */
+	--rl-line-strong: #14120f; /* 17.92:1 on --rl-bg */
+	--rl-line-control: #8f8779; /* 3.55:1 on --rl-surface, 3.17:1 on --rl-sunken, 3.40:1 on --rl-bg */
+	--rl-action: #1b3a8c; /* 9.91:1 on --rl-bg, 10.34:1 on --rl-surface */
+	--rl-action-hover: #142c6b; /* 12.56:1 on --rl-bg, 13.10:1 on --rl-surface */
+	--rl-nc: #a32e1e; /* 6.78:1 on --rl-bg, 7.07:1 on --rl-surface, 6.33:1 on --rl-sunken */
+	--rl-c: #1e5c3f; /* 7.57:1 on --rl-bg, 7.90:1 on --rl-surface, 7.06:1 on --rl-sunken */
+	--rl-na: #57534c; /* 7.32:1 on --rl-bg */
+	--rl-nt: #57534c; /* 7.32:1 on --rl-bg */
+	--rl-attention: #7a4a00; /* 7.17:1 on --rl-bg, 7.48:1 on --rl-surface, 6.69:1 on --rl-sunken */
+	--rl-derogation: #a15c00; /* 4.97:1 on --rl-bg, 5.18:1 on --rl-surface, 4.64:1 on --rl-sunken */
+	--rl-hover: #f4f2ee;
+	--rl-canvas: #ffffff;
+	--rl-canvas-ink: #14120f; /* 18.69:1 on --rl-canvas */
+	--rl-backdrop: #14120f8c;
+	--rl-focus: #1b3a8c; /* 9.91:1 on --rl-bg, 10.34:1 on --rl-surface */
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+	--rl-bg: #141310;
+	--rl-surface: #1c1a16;
+	--rl-sunken: #100f0d;
+	--rl-ink: #f3f0ea; /* 16.33:1 on --rl-bg, 15.27:1 on --rl-surface, 16.84:1 on --rl-sunken */
+	--rl-ink-soft: #a8a296; /* 7.31:1 on --rl-bg, 6.84:1 on --rl-surface, 7.54:1 on --rl-sunken */
+	--rl-on-fill: #141310; /* 7.98:1 on --rl-action, 7.61:1 on --rl-nc, 8.88:1 on --rl-c, 7.31:1 on --rl-na, 9.33:1 on --rl-attention */
+	--rl-line: #322e28; /* 1.28:1 on --rl-surface */
+	--rl-line-strong: #f3f0ea; /* 16.33:1 on --rl-bg */
+	--rl-line-control: #767066; /* 3.54:1 on --rl-surface, 3.90:1 on --rl-sunken, 3.78:1 on --rl-bg */
+	--rl-action: #8fa8f0; /* 7.98:1 on --rl-bg, 7.46:1 on --rl-surface */
+	--rl-action-hover: #b0c1f6; /* 10.44:1 on --rl-bg, 9.76:1 on --rl-surface */
+	--rl-nc: #f08a78; /* 7.61:1 on --rl-bg, 7.12:1 on --rl-surface, 7.85:1 on --rl-sunken */
+	--rl-c: #6fc49a; /* 8.88:1 on --rl-bg, 8.30:1 on --rl-surface, 9.15:1 on --rl-sunken */
+	--rl-na: #a8a296; /* 7.31:1 on --rl-bg */
+	--rl-nt: #a8a296; /* 7.31:1 on --rl-bg */
+	--rl-attention: #e0b062; /* 9.33:1 on --rl-bg, 8.73:1 on --rl-surface, 9.62:1 on --rl-sunken */
+	--rl-derogation: #e39a5a; /* 7.99:1 on --rl-bg, 7.47:1 on --rl-surface, 8.24:1 on --rl-sunken */
+	--rl-hover: #1c1a16;
+	--rl-canvas: #ffffff;
+	--rl-canvas-ink: #14120f; /* 18.69:1 on --rl-canvas */
+	--rl-backdrop: #00000099;
+	--rl-focus: #8fa8f0; /* 7.98:1 on --rl-bg, 7.46:1 on --rl-surface */
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+		--rl-bg: #141310;
+		--rl-surface: #1c1a16;
+		--rl-sunken: #100f0d;
+		--rl-ink: #f3f0ea; /* 16.33:1 on --rl-bg, 15.27:1 on --rl-surface, 16.84:1 on --rl-sunken */
+		--rl-ink-soft: #a8a296; /* 7.31:1 on --rl-bg, 6.84:1 on --rl-surface, 7.54:1 on --rl-sunken */
+		--rl-on-fill: #141310; /* 7.98:1 on --rl-action, 7.61:1 on --rl-nc, 8.88:1 on --rl-c, 7.31:1 on --rl-na, 9.33:1 on --rl-attention */
+		--rl-line: #322e28; /* 1.28:1 on --rl-surface */
+		--rl-line-strong: #f3f0ea; /* 16.33:1 on --rl-bg */
+		--rl-line-control: #767066; /* 3.54:1 on --rl-surface, 3.90:1 on --rl-sunken, 3.78:1 on --rl-bg */
+		--rl-action: #8fa8f0; /* 7.98:1 on --rl-bg, 7.46:1 on --rl-surface */
+		--rl-action-hover: #b0c1f6; /* 10.44:1 on --rl-bg, 9.76:1 on --rl-surface */
+		--rl-nc: #f08a78; /* 7.61:1 on --rl-bg, 7.12:1 on --rl-surface, 7.85:1 on --rl-sunken */
+		--rl-c: #6fc49a; /* 8.88:1 on --rl-bg, 8.30:1 on --rl-surface, 9.15:1 on --rl-sunken */
+		--rl-na: #a8a296; /* 7.31:1 on --rl-bg */
+		--rl-nt: #a8a296; /* 7.31:1 on --rl-bg */
+		--rl-attention: #e0b062; /* 9.33:1 on --rl-bg, 8.73:1 on --rl-surface, 9.62:1 on --rl-sunken */
+		--rl-derogation: #e39a5a; /* 7.99:1 on --rl-bg, 7.47:1 on --rl-surface, 8.24:1 on --rl-sunken */
+		--rl-hover: #1c1a16;
+		--rl-canvas: #ffffff;
+		--rl-canvas-ink: #14120f; /* 18.69:1 on --rl-canvas */
+		--rl-backdrop: #00000099;
+		--rl-focus: #8fa8f0; /* 7.98:1 on --rl-bg, 7.46:1 on --rl-surface */
+	}
+}
+
+/* Paper is always white when printed, whatever the session's theme. */
+@media print {
+	:root,
+	[data-theme='light'],
+	[data-theme='dark'],
+	:root:not([data-theme='light']) {
+		--rl-bg: #ffffff;
+		--rl-surface: #ffffff;
+		--rl-sunken: #f4f2ee;
+		--rl-ink: #14120f; /* 18.69:1 on --rl-bg, 18.69:1 on --rl-surface, 16.72:1 on --rl-sunken */
+		--rl-ink-soft: #57534c; /* 7.64:1 on --rl-bg, 7.64:1 on --rl-surface, 6.83:1 on --rl-sunken */
+		--rl-on-fill: #ffffff; /* 10.34:1 on --rl-action, 7.07:1 on --rl-nc, 7.90:1 on --rl-c, 7.64:1 on --rl-na, 7.48:1 on --rl-attention */
+		--rl-line: #b8b3aa; /* 2.08:1 on --rl-surface */
+		--rl-line-strong: #14120f; /* 18.69:1 on --rl-bg */
+		--rl-line-control: #8f8779; /* 3.55:1 on --rl-surface, 3.17:1 on --rl-sunken, 3.55:1 on --rl-bg */
+		--rl-action: #1b3a8c; /* 10.34:1 on --rl-bg, 10.34:1 on --rl-surface */
+		--rl-action-hover: #142c6b; /* 13.10:1 on --rl-bg, 13.10:1 on --rl-surface */
+		--rl-nc: #a32e1e; /* 7.07:1 on --rl-bg, 7.07:1 on --rl-surface, 6.33:1 on --rl-sunken */
+		--rl-c: #1e5c3f; /* 7.90:1 on --rl-bg, 7.90:1 on --rl-surface, 7.06:1 on --rl-sunken */
+		--rl-na: #57534c; /* 7.64:1 on --rl-bg */
+		--rl-nt: #57534c; /* 7.64:1 on --rl-bg */
+		--rl-attention: #7a4a00; /* 7.48:1 on --rl-bg, 7.48:1 on --rl-surface, 6.69:1 on --rl-sunken */
+		--rl-derogation: #a15c00; /* 5.18:1 on --rl-bg, 5.18:1 on --rl-surface, 4.64:1 on --rl-sunken */
+		--rl-hover: #f4f2ee;
+		--rl-canvas: #ffffff;
+		--rl-canvas-ink: #14120f; /* 18.69:1 on --rl-canvas */
+		--rl-backdrop: #14120f8c;
+		--rl-focus: #1b3a8c; /* 10.34:1 on --rl-bg, 10.34:1 on --rl-surface */
+	}
+}
+
+/* Under forced colours the system palette is the only one the mode respects. */
+@media (forced-colors: active) {
+	:root,
+	[data-theme='light'],
+	[data-theme='dark'],
+	:root:not([data-theme='light']) {
+		--rl-bg: Canvas;
+		--rl-surface: Canvas;
+		--rl-sunken: Canvas;
+		--rl-ink: CanvasText;
+		--rl-ink-soft: CanvasText;
+		--rl-on-fill: ButtonFace;
+		--rl-line: GrayText;
+		--rl-line-strong: CanvasText;
+		--rl-line-control: ButtonBorder;
+		--rl-action: LinkText;
+		--rl-action-hover: LinkText;
+		--rl-nc: CanvasText;
+		--rl-c: CanvasText;
+		--rl-na: CanvasText;
+		--rl-nt: CanvasText;
+		--rl-attention: CanvasText;
+		--rl-derogation: CanvasText;
+		--rl-hover: Canvas;
+		--rl-canvas: Canvas;
+		--rl-canvas-ink: CanvasText;
+		--rl-backdrop: Canvas;
+		--rl-focus: Highlight;
+	}
+}

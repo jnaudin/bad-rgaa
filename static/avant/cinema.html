@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Le ciné du volcan - Le Refuge des Vieilles Flammes</title>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="refuge.css">
+	<link rel="stylesheet" href="conte.css">
+	<script src="refuge.js" defer></script>
+</head>
+<body>
+	<div class="entete">
+		<p class="marque">Le Refuge des Vieilles Flammes</p>
+		<div class="menu-bouton">Menu</div>
+		<div id="menu" class="menu">
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="pensionnaires.html">Nos pensionnaires</a></li>
+				<li><a href="visites.html">Visites et tarifs</a></li>
+				<li><a href="adopter.html">Adopter un dragon</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div id="contenu" class="contenu">
+		<h1>Le ciné du volcan</h1>
+
+		<p><strong>Démonstration : un son de onze secondes peut partir tout seul sur cette page.</strong></p>
+		<audio src="../sons/ronflement.mp3" autoplay></audio>
+
+		<p>Trois films courts, peu d'images. Le budget est parti en charbon.</p>
+		<video class="ambiance" src="../videos/braises.webm" autoplay muted playsinline width="480" height="60" title="Braises du volcan"></video>
+
+		<h2>Gérard fait ses gammes</h2>
+		<p>Vidéo : Gérard souffle dans une corne. L'image est fixe, tout se joue dans le son.</p>
+		<video controls preload="metadata" width="480" height="360" aria-label="Gérard fait ses gammes">
+			<source src="../videos/gammes.webm" type="video/webm">
+		</video>
+		<details class="transcription">
+			<summary>Transcription de « Gérard fait ses gammes »</summary>
+			<p>Trois notes de corne montent doucement. La quatrième est fausse. Un long souffle : Gérard tousse une petite flamme.</p>
+		</details>
+
+		<h2>Josiane sonne le repas</h2>
+		<p>Vidéo : Josiane et sa cloche. L'image est fixe, là aussi.</p>
+		<video controls preload="metadata" width="480" height="360" aria-label="Josiane sonne le repas">
+			<source src="../videos/cloche.webm" type="video/webm">
+			<track kind="captions" srclang="fr" label="Français" src="../videos/cloche-vague.vtt" default>
+		</video>
+		<details class="transcription">
+			<summary>Transcription de « Josiane sonne le repas »</summary>
+			<p>Une vidéo avec du son.</p>
+		</details>
+
+		<h2>Le grand départ</h2>
+		<p>Vidéo : Josiane dit au revoir au volcan, en anglais, puis s'envole. Sous-titres en français, audiodescription à la demande.</p>
+		<div class="lecteur">
+			<video preload="metadata" width="480" height="360" aria-label="Le grand départ" src="../videos/grand-depart.webm" data-originale="../videos/grand-depart.webm" data-doublage="../videos/grand-depart-doublage.webm" data-audiodescription="../videos/grand-depart-audiodescription.webm">
+				<track kind="captions" srclang="fr" label="Français" src="../videos/grand-depart.vtt" default>
+			</video>
+			<div class="lecteur-commandes" role="group" aria-label="Commandes du film « Le grand départ »">
+				<button type="button" class="lecteur-lecture">Lecture</button>
+				<button type="button" class="lecteur-son" aria-pressed="false">Couper le son</button>
+				<details>
+					<summary>Plus d'options</summary>
+					<details>
+						<summary>Pistes</summary>
+						<button type="button" class="lecteur-sous-titres" aria-pressed="true">Sous-titres</button>
+						<button type="button" class="lecteur-audiodescription" aria-pressed="false">Audiodescription</button>
+					</details>
+				</details>
+			</div>
+			<details class="lecteur-reglages">
+				<summary>Apparence des sous-titres</summary>
+				<style>.lecteur video::cue { font-family: Georgia, serif; color: #f6e3cb; background-color: rgba(29, 35, 64, 0.6); }</style>
+				<label>Taille <select data-cue="font-size"><option value="">Par défaut</option><option value="100%">Normale</option><option value="150%">Grande</option><option value="200%">Très grande</option></select></label>
+			</details>
+		</div>
+		<p><a href="../videos/grand-depart.webm" download>Télécharger le film (WebM, 63 Ko)</a></p>
+		<details class="transcription">
+			<summary>Transcription de « Le grand départ »</summary>
+			<p>Le vent souffle sur le volcan. Josiane, en anglais : « Au revoir, volcan. Je rentre pour le dîner. » Elle déploie ses ailes et s'envole vers la lune.</p>
+		</details>
+	</div>
+
+	<div class="pied">
+		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
+		<ul class="pied-liens">
+			<li><a href="plan-du-site.html">Plan du site</a></li>
+			<li><a href="recherche.html">Rechercher</a></li>
+			<li><a href="mentions.html#aide">Besoin d'aide ?</a></li>
+			<li><a href="mentions.html">Mentions légales</a></li>
+			<li><a href="direct.html">Gérard en direct</a></li>
+			<li><a href="livre-d-or.html">Livre d'or</a></li>
+			<li><a href="../">Présentation de la démonstration</a></li>
+			<li><a href="../avant/cinema.html">Cette page, avant correction</a></li>
+			<li><a href="../apres/cinema.html">Cette page, après correction</a></li>
+			<li><a href="../corrige/cinema">Corrigé et rapports de cette page</a></li>
+		</ul>
+	</div>
+</body>
+</html>

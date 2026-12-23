@@ -1,0 +1,325 @@
+/*
+	The base layer the shared components assume. Plain CSS.
+
+	It used to be written with Tailwind's @apply inside @layer blocks, which
+	only Tailwind's PostCSS pass understands: the extension, which has no
+	Tailwind and never will, could not consume it, and a component's look was
+	tied to a build step that one of the three surfaces did not have. Every
+	rule here is now ordinary CSS on tokens, bundled by Vite in the app and the
+	site and by esbuild in the extension, and reads the same everywhere.
+
+	Order in a consumer: fonts, tokens, Tailwind's preflight, this file, then
+	Tailwind's components and utilities. After preflight, so the element
+	defaults below win at equal specificity; before the utilities, so a page
+	can still override a class with one.
+
+	What stays here is what no component owns: the document's defaults, the
+	focus ring, the hidden-but-read class, the page containers, the running
+	text of a Markdown body and the motion switch. The button, chip, card,
+	table, display heading and link rules the pages once wrote raw are the
+	components' own now; each left with its last raw use, on 2026-09-27.
+*/
+
+/*
+	Outside any layer, on purpose. The busy ring of the Button component turns
+	on this animation, and a consumer that purges unused CSS must never lose
+	it: a ring that does not turn says nothing, which is worse than no ring at
+	all. The name is prefixed because it is global.
+*/
+@keyframes rl-tourner {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ── Document defaults ─────────────────────────────────────────────── */
+
+/* Tailwind's preflight sets it in the app and the site; the extension has no preflight, and a 100 % wide field overflowed its panel. */
+*,
+::before,
+::after {
+	box-sizing: border-box;
+}
+
+html {
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+}
+
+/*
+	Background and ink come from the tokens, never from a utility class on the
+	body: a hard-coded white left the page white when the ink turned light in
+	the dark set, and the headings vanished. Atkinson Hyperlegible wants a
+	little air between letters and words.
+*/
+body {
+	background: var(--rl-bg);
+	color: var(--rl-ink);
+	font-family: var(--rl-font-sans);
+	letter-spacing: 0.005em;
+	word-spacing: 0.05em;
+	line-height: var(--rl-leading-body);
+}
+
+/*
+	Focus takes the action colour, never a state colour: a red ring on a field
+	would read as an error. Offset so it stays readable on a filled element.
+	No border radius on the focused element itself: rounding a control because
+	it has the focus changes its shape at the moment one looks at it.
+*/
+:focus-visible {
+	outline: var(--rl-focus-width) solid var(--rl-focus);
+	outline-offset: var(--rl-focus-offset);
+}
+
+::selection {
+	background: var(--rl-ink);
+	color: var(--rl-bg);
+}
+
+/*
+	An anchor must not land under a sticky header. Every surface has one; a
+	target that lands behind the band reads as a link that did nothing. The
+	pseudo-class covers the present and the future without a page having to
+	think of it.
+*/
+:target {
+	scroll-margin-top: 5rem;
+}
+
+/*
+	Visually hidden, still read. Anchored at the origin: the box keeps the
+	abscissa of its place in the flow, and inside a scrolling table that
+	invisible pixel once made the whole page scroll sideways.
+*/
+.rl-sr-only {
+	position: absolute;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ── Page containers ───────────────────────────────────────────────── */
+
+/*
+	The column a page's content sits in: the reading width for an article, a
+	form or a settings page, the wide one for a dashboard, a table or a grid
+	of cards. The gutter grows once the screen has room for it.
+*/
+.rl-container {
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: var(--rl-space-4);
+	padding-right: var(--rl-space-4);
+	max-width: var(--rl-container-prose);
+}
+
+.rl-container--wide {
+	max-width: var(--rl-container-wide);
+}
+
+@media (min-width: 640px) {
+	.rl-container {
+		padding-left: var(--rl-space-6);
+		padding-right: var(--rl-space-6);
+	}
+}
+
+/* ── Running text from Markdown ────────────────────────────────────── */
+
+/*
+	The typography of a body of text the page did not write element by
+	element: an article, a component sheet, a glossary entry, compiled from
+	Markdown into elements no scoped style reaches. The site's article layout
+	held these as thirty :global rules, and its glossary page a second copy of
+	nine; a Markdown body on the design site would have been a third. One
+	family and one weight for the headings, the same as the display heading;
+	the level stays the Markdown's, the size never decides it (criterion 9.1).
+	Code folds instead of scrolling: a region that scrolls without entering
+	the tab order is unreachable at the keyboard, and the engine says so.
+	A Button written as a link keeps its own ink: painted in the action blue
+	on a background of the same blue, its label vanished. The rule excludes it
+	by the component's class, never by a name a page could write by hand.
+*/
+.rl-prose {
+	color: var(--rl-ink-soft);
+	font-size: var(--rl-text-lg);
+	line-height: 1.75;
+}
+.rl-prose > :first-child {
+	margin-top: 0;
+}
+.rl-prose p {
+	margin: 1.25em 0;
+	max-width: 66ch;
+}
+.rl-prose h2,
+.rl-prose h3,
+.rl-prose h4 {
+	font-family: var(--rl-font-sans);
+	font-weight: var(--rl-display-weight);
+	letter-spacing: var(--rl-display-tracking);
+	line-height: 1.15;
+	color: var(--rl-ink);
+	text-wrap: balance;
+}
+.rl-prose h2 {
+	font-size: var(--rl-text-2xl);
+	margin: 2.5em 0 0.6em;
+}
+.rl-prose h3 {
+	font-size: var(--rl-text-xl);
+	margin: 2em 0 0.5em;
+}
+.rl-prose h4 {
+	font-size: var(--rl-text-lg);
+	margin: 1.75em 0 0.4em;
+}
+.rl-prose strong {
+	color: var(--rl-ink);
+	font-weight: var(--rl-weight-bold);
+}
+.rl-prose a:not(.rl-button) {
+	color: var(--rl-action);
+	font-weight: var(--rl-weight-bold);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	text-decoration-thickness: 1px;
+}
+.rl-prose a:not(.rl-button):hover {
+	color: var(--rl-action-hover);
+	text-decoration-thickness: 2px;
+}
+.rl-prose ul,
+.rl-prose ol {
+	margin: 1.25em 0;
+	padding-left: 1.5rem;
+	max-width: 66ch;
+}
+.rl-prose ul {
+	list-style: disc;
+}
+.rl-prose ol {
+	list-style: decimal;
+}
+.rl-prose li {
+	margin: 0.4em 0;
+}
+/* The bullet is a mark, not information: it stays in the soft ink. */
+.rl-prose li::marker {
+	color: var(--rl-ink-soft);
+}
+.rl-prose code,
+.rl-prose kbd {
+	font-family: var(--rl-font-mono);
+	font-size: 0.875em;
+	color: var(--rl-ink);
+	background: var(--rl-sunken);
+	padding: 0.12em 0.4em;
+	border: var(--rl-border) solid var(--rl-line);
+	border-radius: var(--rl-radius);
+}
+/* A key differs from a code fragment by its line, not by a colour. */
+.rl-prose kbd {
+	border-color: var(--rl-line-strong);
+	border-bottom-width: 2px;
+}
+/* In a heading the frame of the code breaks the line; the fixed pitch is enough. */
+.rl-prose h2 code,
+.rl-prose h3 code,
+.rl-prose h4 code {
+	background: none;
+	border: 0;
+	padding: 0;
+	font-size: 0.9em;
+	color: inherit;
+}
+.rl-prose pre {
+	margin: 1.5em 0;
+	padding: 1.25rem 1.5rem;
+	background: var(--rl-sunken);
+	color: var(--rl-ink);
+	border: var(--rl-border) solid var(--rl-line);
+	border-radius: var(--rl-radius);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+.rl-prose pre code {
+	background: none;
+	border: 0;
+	padding: 0;
+	font-size: inherit;
+	color: inherit;
+}
+.rl-prose blockquote {
+	margin: 1.5em 0;
+	padding-left: 1.25rem;
+	border-left: 3px solid var(--rl-line-strong);
+	color: var(--rl-ink-soft);
+	font-style: normal;
+}
+.rl-prose table {
+	width: 100%;
+	margin: 1.5em 0;
+	border-collapse: collapse;
+	font-size: var(--rl-text-base);
+}
+.rl-prose th,
+.rl-prose td {
+	padding: 0.6em 0.75em;
+	text-align: left;
+	vertical-align: top;
+}
+.rl-prose thead th {
+	color: var(--rl-ink);
+	font-weight: var(--rl-weight-bold);
+	border-bottom: var(--rl-border-strong) solid var(--rl-line-strong);
+}
+.rl-prose tbody tr {
+	border-bottom: var(--rl-border) solid var(--rl-line);
+}
+/* A caption is visible and aligned like a demo's: a hidden one serves the screen reader and leaves the others guessing. */
+.rl-prose caption {
+	caption-side: top;
+	padding: 0 0 0.5em;
+	text-align: left;
+	color: var(--rl-ink);
+	font-weight: var(--rl-weight-bold);
+}
+.rl-prose hr {
+	margin: 3em 0;
+	border: 0;
+	border-top: var(--rl-border) solid var(--rl-line);
+}
+
+.text-balance {
+	text-wrap: balance;
+}
+
+.text-pretty {
+	text-wrap: pretty;
+}
+
+/* ── Motion ────────────────────────────────────────────────────────── */
+
+/*
+	One switch for every duration. A transition written on a token goes to
+	zero here, so a component never has to repeat the media query; the busy
+	ring is the Button's exception, because zero duration would freeze it
+	rather than remove it.
+*/
+@media (prefers-reduced-motion: reduce) {
+	:root,
+	.rl-scope {
+		--rl-duration-fast: 0ms;
+		--rl-duration-base: 0ms;
+	}
+}

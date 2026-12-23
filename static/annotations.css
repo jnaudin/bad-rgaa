@@ -1,0 +1,91 @@
+/* The demonstration's own tools, kept apart from the refuge's styles. */
+.annotations-barre,
+.annotations {
+	padding: 1rem;
+	background: #10243a;
+	color: #fff;
+	font: 1rem/1.6 Verdana, sans-serif;
+}
+
+.annotations-barre p {
+	margin: 0 0 0.5rem;
+}
+
+.annotations-barre ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.annotations-barre a,
+.annotations a {
+	color: #ffd98a;
+}
+
+.annotations {
+	margin-top: 3rem;
+}
+
+.annotations h2,
+.note {
+	max-width: 60rem;
+	margin: 0 auto;
+}
+
+.note {
+	padding: 1rem 0;
+	border-bottom: 1px solid #8fa6bf;
+}
+
+.note h3 {
+	margin: 0;
+	font-size: 1.125rem;
+}
+
+.note pre {
+	overflow-x: auto;
+	padding: 1rem;
+	background: #fff;
+	color: #10243a;
+	font-size: 0.875rem;
+}
+
+.repere {
+	display: inline-block;
+	min-width: 1.75rem;
+	margin: 0 0.25rem;
+	padding: 0 0.375rem;
+	border: 2px solid #fff;
+	border-radius: 1rem;
+	background: #10243a;
+	color: #fff;
+	font: 700 0.875rem/1.5rem Verdana, sans-serif;
+	text-align: center;
+	text-decoration: none;
+}
+
+.repere-mot {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* The broken version removes the outline: these selectors must win over it. */
+.repere:focus-visible,
+.repere:target {
+	outline: 3px solid #b3261e;
+	outline-offset: 3px;
+}
+
+.annotations-barre a:focus-visible,
+.annotations a:focus-visible,
+.annotations [tabindex]:focus-visible {
+	outline: 3px solid #ffd98a;
+	outline-offset: 3px;
+}

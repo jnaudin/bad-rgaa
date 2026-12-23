@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Le refuge en chiffres - Le Refuge des Vieilles Flammes</title>
+	<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="refuge.css">
+	<link rel="stylesheet" href="conte.css">
+	<script src="refuge.js" defer></script>
+</head>
+<body>
+	<div class="entete">
+		<p class="marque">Le Refuge des Vieilles Flammes</p>
+		<div class="menu-bouton">Menu</div>
+		<div id="menu" class="menu">
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="pensionnaires.html">Nos pensionnaires</a></li>
+				<li><a href="visites.html">Visites et tarifs</a></li>
+				<li><a href="adopter.html">Adopter un dragon</a></li>
+			</ul>
+		</div>
+	</div>
+
+	<div id="contenu" class="contenu">
+		<h1>Le refuge en chiffres</h1>
+
+		<p>Kévin devait tenir les comptes. Josiane a repris le dossier.</p>
+
+		<h2>Les siestes</h2>
+		<p><img src="../images/siestes.svg" alt="Heures de sieste par jour. Description détaillée juste après l'image." width="600" height="264"></p>
+		<details class="description">
+			<summary>Description détaillée des siestes</summary>
+			<p>Trois barres marron sur un fond crème. La dernière est la plus haute.</p>
+		</details>
+
+		<h2>Les incendies</h2>
+		<div class="tableau" role="region" aria-labelledby="titre-incendies" tabindex="0">
+			<table>
+				<caption id="titre-incendies">Incendies par enclos. Ce tableau contient des lignes et des colonnes.</caption>
+				<thead>
+					<tr>
+						<th id="enclos" rowspan="2">Enclos</th>
+						<th id="an-1" colspan="2">2028</th>
+						<th id="an-2" colspan="2">2029</th>
+					</tr>
+					<tr>
+						<th id="evites-1" headers="an-1">Évités</th>
+						<th id="declares-1" headers="an-1">Déclarés</th>
+						<th id="evites-2" headers="an-2">Évités</th>
+						<th id="declares-2" headers="an-2">Déclarés</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th id="nord" headers="enclos">Enclos nord</th>
+						<td headers="nord an-1 evites-1">12</td>
+						<td headers="nord an-1 declares-1">3</td>
+						<td headers="nord an-2 evites-2">15</td>
+						<td headers="nord an-2 declares-2">1</td>
+					</tr>
+					<tr>
+						<th id="sud" headers="enclos">Enclos sud</th>
+						<td headers="sud an-1 evites-1">4</td>
+						<td headers="sud an-1 declares-1">9</td>
+						<td headers="sud an-2 evites-2">6</td>
+						<td headers="sud an-2 declares-2">8</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<h2>La cantine</h2>
+		<div class="tableau" role="region" aria-labelledby="titre-cantine" tabindex="0">
+			<table>
+				<caption id="titre-cantine">Tableau 2</caption>
+				<thead>
+					<tr>
+						<th scope="col">Dragon</th>
+						<th scope="col">Repas</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Gérard</th>
+						<td>7</td>
+					</tr>
+					<tr>
+						<th scope="row">Josiane</th>
+						<td>21</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<p><a href="../documents/cantine.pdf">Menu de la cantine (PDF, 1 ko)</a></p>
+		<p><a href="cantine.html">Menu de la cantine, version HTML</a></p>
+
+		<h2>Les absents du jour</h2>
+		<p>Les dragons écrits en gros sont chez le dentiste.</p>
+		<ul>
+			<li class="gros">Gérard <span class="masque">(important)</span></li>
+			<li>Josiane</li>
+			<li class="gros">Kévin <span class="masque">(important)</span></li>
+		</ul>
+
+		<h2>La température des enclos</h2>
+		<p>Choisissez un enclos pour connaître sa température.</p>
+		<canvas id="carte" class="carte" width="600" height="160"></canvas>
+
+		<h2>La famille de Josiane</h2>
+		<canvas id="famille" class="carte" width="600" height="200" role="img" aria-label="Arbre de la famille de Josiane. Version en texte juste après l'image."></canvas>
+		<details class="description">
+			<summary>L'arbre en texte</summary>
+			<p>Quatre dragons de la même famille : Marguerite, Josiane, Raoul et Berthe.</p>
+		</details>
+
+		<h2>L'humeur du volcan</h2>
+		<p><img id="volcan" src="../images/volcan-calme.svg" alt="Le volcan dort" width="240" height="160"></p>
+		<p><button type="button" id="mesurer">Refaire la mesure</button></p>
+	</div>
+
+	<div class="pied">
+		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
+		<ul class="pied-liens">
+			<li><a href="plan-du-site.html">Plan du site</a></li>
+			<li><a href="recherche.html">Rechercher</a></li>
+			<li><a href="mentions.html#aide">Besoin d'aide ?</a></li>
+			<li><a href="mentions.html">Mentions légales</a></li>
+			<li><a href="direct.html">Gérard en direct</a></li>
+			<li><a href="livre-d-or.html">Livre d'or</a></li>
+			<li><a href="../">Présentation de la démonstration</a></li>
+			<li><a href="../avant/chiffres.html">Cette page, avant correction</a></li>
+			<li><a href="../apres/chiffres.html">Cette page, après correction</a></li>
+			<li><a href="../corrige/chiffres">Corrigé et rapports de cette page</a></li>
+		</ul>
+	</div>
+</body>
+</html>

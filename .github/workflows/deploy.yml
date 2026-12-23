@@ -1,0 +1,50 @@
+name: Déploiement (bad.rgaa.dev)
+
+# Started by hand until the host answers; then add `push: branches: [main]`.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Copie sur le VPS
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: build/
+
+      - uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.VPS_SSH_KEY }}
+
+      - name: Add VPS to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          ssh-keyscan -p ${{ secrets.VPS_SSH_PORT }} -H ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy via rsync
+        run: |
+          rsync -avz --delete \
+            --chmod=D755,F644 \
+            -e "ssh -p ${{ secrets.VPS_SSH_PORT }} -o StrictHostKeyChecking=yes" \
+            build/ \
+            ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/rgaa-dev-bad/
+
+      - name: Check the host answers
+        run: |
+          sleep 3
+          curl -fsS -o /dev/null -w "  HTTP %{http_code}\n" https://bad.rgaa.dev

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+	<rect width="240" height="160" fill="#f6e3cb"/>
+	<path d="M30 150L95 50h50l65 100z" fill="#5c4033"/>
+	<text x="150" y="40" font-family="Verdana" font-size="20" font-weight="700" fill="#2b1d14">z z z</text>
+</svg>

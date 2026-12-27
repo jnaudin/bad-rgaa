@@ -215,6 +215,7 @@ export const FINDINGS: Finding[] = [
 	{ criterion: '12.7', reason: 'La tabulation suit la lecture, sans tabindex positif.' },
 	{ criterion: '12.8', reason: "Au clavier, on sort de chaque élément où on entre." },
 	{ criterion: '12.10', reason: "Les composants de même fonction ont le même nom sur toutes les pages, comme le lien « Rechercher »." },
+	{ criterion: '13.12', pages: REFUGE, reason: "Le contraste renforcé s'active par un bouton, sans touches à presser ensemble." },
 	{ criterion: '13.12', verdict: 'NA', reason: "Aucune fonction ne demande deux actions en même temps." },
 	{ criterion: '13.3', pages: VISITS, reason: 'Le règlement en PDF existe aussi en page HTML.' },
 	{ criterion: '13.4', pages: VISITS, reason: 'La version HTML reprend les quatre règles du PDF.' },

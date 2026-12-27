@@ -40,7 +40,7 @@ describe('buildReference', () => {
 		it('lists the criteria of both', () => {
 			const home = buildReference('https://example.test').pages.find(({ url }) => url === 'https://example.test/avant/index.html');
 			expect(home?.blockingPoints).toEqual([]);
-			expect(home?.nonConformities).toEqual(['1.1', '1.2', '2.1', '3.2', '5.7', '5.8', '6.1', '6.2', '7.1', '7.3', '9.1', '9.2', '10.1', '10.3', '10.5', '10.6', '10.8', '10.13', '11.8', '12.5', '12.7', '12.9', '13.6', '13.9', '13.18', '14.1', '14.2'].map((code) => `rgaa-5-web:${code}`));
+			expect(home?.nonConformities).toEqual(['1.1', '1.2', '2.1', '3.2', '5.7', '5.8', '6.1', '6.2', '7.1', '7.3', '9.1', '9.2', '10.1', '10.3', '10.5', '10.6', '10.8', '10.13', '11.8', '12.5', '12.7', '12.9', '13.6', '13.9', '13.12', '13.18', '14.1', '14.2'].map((code) => `rgaa-5-web:${code}`));
 		});
 	});
 

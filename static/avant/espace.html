@@ -11,22 +11,20 @@
 	<script src="refuge.js" defer></script>
 </head>
 <body>
-	<a class="evitement" href="#contenu">Aller au contenu</a>
-
-	<header class="entete">
+	<div class="entete">
 		<p class="marque">Le Refuge des Vieilles Flammes</p>
-		<button type="button" class="menu-bouton" aria-expanded="true" aria-controls="menu">Menu</button>
-		<nav id="menu" class="menu" aria-label="Menu principal">
+		<div class="menu-bouton">Menu</div>
+		<div id="menu" class="menu">
 			<ul>
 				<li><a href="index.html">Accueil</a></li>
 				<li><a href="pensionnaires.html">Nos pensionnaires</a></li>
 				<li><a href="visites.html">Visites et tarifs</a></li>
 				<li><a href="adopter.html">Adopter un dragon</a></li>
 			</ul>
-		</nav>
-	</header>
+		</div>
+	</div>
 
-	<main id="contenu" class="contenu" tabindex="-1">
+	<div id="contenu" class="contenu">
 		<h1>Espace adoptant</h1>
 
 		<p>Suivez votre demande d'adoption et parlez au soigneur. C'est une démonstration : aucun mot de passe n'est vérifié, aucun appel ne part.</p>
@@ -58,9 +56,9 @@
 		<p>Le soigneur répond en direct, à la voix.</p>
 		<p><button type="button" class="appel-voix" aria-pressed="false">Appel vocal</button></p>
 		<p class="appel-etat" role="status"></p>
-	</main>
+	</div>
 
-	<footer class="pied">
+	<div class="pied">
 		<p class="discret">Refuge fictif, créé pour une démonstration d'accessibilité. Aucun dragon n'a été réveillé.</p>
 		<ul class="pied-liens">
 			<li><a href="plan-du-site.html">Plan du site</a></li>
@@ -74,6 +72,6 @@
 			<li><a href="../apres/espace.html">Cette page, après correction</a></li>
 			<li><a href="../corrige/espace">Corrigé et rapports de cette page</a></li>
 		</ul>
-	</footer>
+	</div>
 </body>
 </html>

@@ -15,6 +15,7 @@ const PAGES: DemoFile[] = [
 	'jeux.html',
 	'plan-du-site.html',
 	'recherche.html',
+	'espace.html',
 ];
 const HOME: DemoFile[] = ['index.html'];
 const RESIDENTS: DemoFile[] = ['pensionnaires.html'];
@@ -146,6 +147,10 @@ video:focus,
 			{ files: STYLES, after: '.discret {\n\tcolor: #6b5546;\n}', before: '.discret {\n\tcolor: #c9b8aa;\n}' },
 			{ files: ['conte.css'], after: '.heros .discret {\n\tcolor: #cabfdd;\n}', before: '.heros .discret {\n\tcolor: #5f5383;\n}' },
 		],
+		example: {
+			after: '.pied .discret,\n.heros .discret {\n\tcolor: #cabfdd;\n}',
+			before: '.pied .discret,\n.heros .discret {\n\tcolor: #5f5383;\n}',
+		},
 	},
 	{
 		id: 'image-informative',
@@ -2281,11 +2286,12 @@ document.querySelector('#reveiller')?.addEventListener('click', wake);
 				after: "\tfont: 1.0625rem/1.6 Georgia, 'Times New Roman', serif;\n}",
 				before: "\tfont: 17px/1.6 Georgia, 'Times New Roman', serif;\n\tforced-color-adjust: none;\n}",
 			},
+			{ files: ['conte.css'], after: '\tfont: 1.1875rem/1.6 Alegreya, Georgia, serif;', before: '\tfont: 19px/1.6 Alegreya, Georgia, serif;' },
 			{ files: STYLES, after: '\n@media (prefers-contrast: more) {\n\tbody,\n\tbody *:not(svg, svg *) {\n\t\tbackground: #fff !important;\n\t\tcolor: #000 !important;\n\t\ttext-shadow: none !important;\n\t}\n\n\tbody a {\n\t\tcolor: #00008b !important;\n\t}\n}\n', before: '' },
 		],
 		example: {
-			after: "body {\n\tfont: 1.0625rem/1.6 Georgia, serif;\n}\n\n@media (prefers-contrast: more) { … }",
-			before: "body {\n\tfont: 17px/1.6 Georgia, serif;\n\tforced-color-adjust: none;\n}",
+			after: "/* refuge.css */\nbody {\n\tfont: 1.0625rem/1.6 Georgia, serif;\n}\n\n@media (prefers-contrast: more) { … }\n\n/* conte.css */\nbody {\n\tfont: 1.1875rem/1.6 Alegreya, Georgia, serif;\n}",
+			before: "/* refuge.css */\nbody {\n\tfont: 17px/1.6 Georgia, serif;\n\tforced-color-adjust: none;\n}\n\n/* conte.css */\nbody {\n\tfont: 19px/1.6 Alegreya, Georgia, serif;\n}",
 		},
 	},
 	{
@@ -2327,6 +2333,7 @@ document.querySelector('#reveiller')?.addEventListener('click', wake);
 		id: 'contraste-cache',
 		page: 'gabarit',
 		test: '14.2.1',
+		alsoFails: ['13.12.1'],
 		title: 'Un contraste au bout de trois raccourcis',
 		impact: "Le contraste renforcé existe, mais il faut presser Ctrl, Alt, Maj et C trois fois en une seconde. Les personnes qui en ont besoin voient mal ; beaucoup ont aussi du mal à enchaîner quatre touches à cette vitesse.",
 		fix: 'Un bouton « Contraste renforcé » active le mode, et le réglage du système suffit à le déclencher.',
@@ -2348,6 +2355,7 @@ document.querySelector('#reveiller')?.addEventListener('click', wake);
 		id: 'test-de-memoire',
 		page: 'espace',
 		test: '16.3.1',
+		alsoFails: ['11.12.1'],
 		blocking: "Qui ne peut pas réciter son mot de passe à l'envers n'entre jamais dans son espace.",
 		title: 'Un mot de passe à réciter à l\'envers',
 		impact: "Il faut retaper son mot de passe de mémoire, à l'envers, sans pouvoir le coller ni laisser le gestionnaire de mots de passe le remplir. Une personne dyslexique, ou qui a des troubles de la mémoire, reste à la porte.",

@@ -107,14 +107,14 @@
 
 	<h2>Le critère qu'on ne montre pas</h2>
 	<p>
-		Le critère 13.7 porte sur les flashs. À plus de trois par seconde, sur une zone assez grande, ils peuvent déclencher une crise
+		Le critère 13.8 porte sur les flashs. À plus de trois par seconde, sur une zone assez grande, ils peuvent déclencher une crise
 		d'épilepsie, parfois chez une personne qui ne se savait pas photosensible. Un avertissement ne suffit pas : aucune page de ce site
 		n'en contient.
 	</p>
 	<p>Voici le genre de code qui le met en échec, ici dix flashs par seconde. Il est affiché, jamais exécuté.</p>
 </div>
 
-<CodeBlock label="Exemple de code en échec sur le critère 13.7, non exécuté">{FLASHING_CODE}</CodeBlock>
+<CodeBlock label="Exemple de code en échec sur le critère 13.8, non exécuté">{FLASHING_CODE}</CodeBlock>
 
 <div class="rl-prose">
 	<p>La correction : supprimer l'effet, ou rester sous trois flashs par seconde.</p>
